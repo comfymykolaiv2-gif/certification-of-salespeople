@@ -845,8 +845,9 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* In exported read-only mode (when opened without JS in QuickLook), hide admin controls */
-    .snapshot-mode .js-only { display: none !important; }
+    /* In exported read-only mode, hide admin controls & duplicate Structure % tab */
+    .snapshot-mode .js-only,
+    .snapshot-mode .snapshot-hide { display: none !important; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1035,9 +1036,7 @@
             </div>
           </div>
       </section>
-      <section id="pinnedBanner" class="pinned-banner hidden"></section>
-
-      <section class="controls-bar">
+      <section class="controls-bar snapshot-hide">
         <div class="tabs">
           <a href="#tab-att" class="tab-btn tab-link-att active" data-tab="attestation">Атестація та план</a>
           <a href="#tab-struct" class="tab-btn tab-link-struct" data-tab="structure">Структура %</a>
@@ -1065,6 +1064,7 @@
 
       <section id="viewAttestationCards" class="cards-grid">
             <article class="emp-card " data-tabno="32238">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">1.</span>Харитонюк Максим Олегович</div>
@@ -1150,6 +1150,7 @@
             </article>
           
             <article class="emp-card " data-tabno="32237">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">2.</span>Харитонюк Альона Володимирівна</div>
@@ -1235,6 +1236,7 @@
             </article>
           
             <article class="emp-card " data-tabno="38985">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">3.</span>Ващенко Максим Геннадійович</div>
@@ -1320,6 +1322,7 @@
             </article>
           
             <article class="emp-card " data-tabno="29187">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">4.</span>Крук Діана Олександрівна</div>
@@ -1405,6 +1408,7 @@
             </article>
           
             <article class="emp-card " data-tabno="36950">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">5.</span>Крупеня Ростислав Олександрович</div>
@@ -1490,6 +1494,7 @@
             </article>
           
             <article class="emp-card " data-tabno="38397">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">6.</span>Кухарський Сергій Сергійович</div>
@@ -1575,6 +1580,7 @@
             </article>
           
             <article class="emp-card " data-tabno="34652">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">7.</span>Іванова Яна Володимирівна</div>
@@ -1660,6 +1666,7 @@
             </article>
           
             <article class="emp-card " data-tabno="38410">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">8.</span>Карук Кірілл Сергійович</div>
@@ -1745,6 +1752,7 @@
             </article>
           
             <article class="emp-card " data-tabno="31797">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">9.</span>Смолякова Альона Євгеніївна</div>
@@ -1830,6 +1838,7 @@
             </article>
           
             <article class="emp-card " data-tabno="37874">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">10.</span>Пушкаревський Іван Анатолійович</div>
@@ -1915,6 +1924,7 @@
             </article>
           
             <article class="emp-card " data-tabno="39712">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">11.</span>Леонова Валерія Олегівна</div>
@@ -2000,6 +2010,7 @@
             </article>
           
             <article class="emp-card " data-tabno="39627">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">12.</span>Чередниченко Євгеній Олександрович</div>
@@ -2085,6 +2096,7 @@
             </article>
           
             <article class="emp-card " data-tabno="39401">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">13.</span>Батожок Іван Дмитрович</div>
@@ -2170,6 +2182,7 @@
             </article>
           
             <article class="emp-card " data-tabno="39844">
+              
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">14.</span>Бубенчикова Ганна Володимирівна</div>
@@ -2255,1287 +2268,7 @@
             </article>
           </section>
       <section id="viewAttestationTable" class="table-wrap hidden"></section>
-      <section id="viewStructureTable" class="hidden">
-          <div class="struct-desktop-wrap table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Співробітник (частка % від виторгу)</th>
-                  <th>Tel + Inn</th><th>Ref</th><th>Apple</th><th>Ent + KT</th><th>AV</th><th>MDA (ВПТ)</th><th>SDA (ДПТ)</th><th>Краса</th><th>ACC + HOME</th><th>SER</th>
-                </tr>
-              </thead>
-              <tbody>
-          <tr class="store-avg-row">
-            <td>Середнє по магазину</td>
-            <td class="mono">15.3%</td><td class="mono">1.0%</td><td class="mono">16.3%</td><td class="mono">13.1%</td><td class="mono">10.4%</td><td class="mono">16.2%</td><td class="mono">12.8%</td><td class="mono">2.9%</td><td class="mono">7.0%</td><td class="mono">2.3%</td>
-          </tr>
-        <tr class="clickable" data-tabno="32238"><td><span class="rank-num">1.</span>Харитонюк Максим Олегович</td><td class="mono cell-warn">13.8%</td><td class="mono cell-bad">0.6%</td><td class="mono cell-bad">12.8%</td><td class="mono cell-warn">12.4%</td><td class="mono cell-bad">7.8%</td><td class="mono cell-good">21.1%</td><td class="mono cell-warn">11.8%</td><td class="mono cell-warn">2.9%</td><td class="mono cell-warn">6.2%</td><td class="mono cell-good">2.5%</td></tr><tr class="clickable" data-tabno="32237"><td><span class="rank-num">2.</span>Харитонюк Альона Володимирівна</td><td class="mono cell-warn">14.1%</td><td class="mono cell-good">1.5%</td><td class="mono cell-good">18.3%</td><td class="mono cell-warn">11.5%</td><td class="mono cell-warn">9.5%</td><td class="mono cell-warn">13.7%</td><td class="mono cell-good">13.5%</td><td class="mono cell-good">4.2%</td><td class="mono cell-good">8.3%</td><td class="mono cell-good">3.5%</td></tr><tr class="clickable" data-tabno="38985"><td><span class="rank-num">3.</span>Ващенко Максим Геннадійович</td><td class="mono cell-good">16.6%</td><td class="mono cell-good">1.4%</td><td class="mono cell-warn">14.8%</td><td class="mono cell-good">15.3%</td><td class="mono cell-warn">9.9%</td><td class="mono cell-warn">13.6%</td><td class="mono cell-good">13.2%</td><td class="mono cell-good">3.0%</td><td class="mono cell-good">7.3%</td><td class="mono cell-good">2.9%</td></tr><tr class="clickable" data-tabno="29187"><td><span class="rank-num">4.</span>Крук Діана Олександрівна</td><td class="mono cell-bad">11.7%</td><td class="mono cell-bad">0.1%</td><td class="mono cell-good">17.6%</td><td class="mono cell-good">13.1%</td><td class="mono cell-good">13.2%</td><td class="mono cell-good">16.8%</td><td class="mono cell-good">13.4%</td><td class="mono cell-bad">2.1%</td><td class="mono cell-warn">5.7%</td><td class="mono cell-good">2.3%</td></tr><tr class="clickable" data-tabno="36950"><td><span class="rank-num">5.</span>Крупеня Ростислав Олександрович</td><td class="mono cell-warn">12.9%</td><td class="mono cell-bad">0.6%</td><td class="mono cell-good">22.2%</td><td class="mono cell-good">13.3%</td><td class="mono cell-warn">9.2%</td><td class="mono cell-warn">15.7%</td><td class="mono cell-warn">12.4%</td><td class="mono cell-bad">2.1%</td><td class="mono cell-good">7.0%</td><td class="mono cell-warn">2.0%</td></tr><tr class="clickable" data-tabno="38397"><td><span class="rank-num">6.</span>Кухарський Сергій Сергійович</td><td class="mono cell-good">15.3%</td><td class="mono cell-warn">0.9%</td><td class="mono cell-good">19.1%</td><td class="mono cell-good">22.2%</td><td class="mono cell-bad">6.5%</td><td class="mono cell-bad">10.3%</td><td class="mono cell-bad">9.8%</td><td class="mono cell-good">3.5%</td><td class="mono cell-good">8.1%</td><td class="mono cell-good">2.3%</td></tr><tr class="clickable" data-tabno="34652"><td><span class="rank-num">7.</span>Іванова Яна Володимирівна</td><td class="mono cell-good">16.7%</td><td class="mono cell-bad">0.4%</td><td class="mono cell-bad">11.2%</td><td class="mono cell-bad">8.9%</td><td class="mono cell-good">13.7%</td><td class="mono cell-good">16.5%</td><td class="mono cell-good">17.9%</td><td class="mono cell-good">3.9%</td><td class="mono cell-good">7.4%</td><td class="mono cell-bad">1.7%</td></tr><tr class="clickable" data-tabno="38410"><td><span class="rank-num">8.</span>Карук Кірілл Сергійович</td><td class="mono cell-good">18.9%</td><td class="mono cell-bad">0.7%</td><td class="mono cell-warn">16.1%</td><td class="mono cell-warn">12.5%</td><td class="mono cell-good">11.7%</td><td class="mono cell-good">17.6%</td><td class="mono cell-warn">10.6%</td><td class="mono cell-bad">1.7%</td><td class="mono cell-good">7.0%</td><td class="mono cell-good">2.9%</td></tr><tr class="clickable" data-tabno="31797"><td><span class="rank-num">9.</span>Смолякова Альона Євгеніївна</td><td class="mono cell-bad">7.8%</td><td class="mono cell-bad">0.5%</td><td class="mono cell-bad">9.7%</td><td class="mono cell-bad">8.0%</td><td class="mono cell-good">13.2%</td><td class="mono cell-good">26.2%</td><td class="mono cell-good">16.9%</td><td class="mono cell-good">4.5%</td><td class="mono cell-warn">6.2%</td><td class="mono cell-bad">1.8%</td></tr><tr class="clickable" data-tabno="37874"><td><span class="rank-num">10.</span>Пушкаревський Іван Анатолійович</td><td class="mono cell-good">19.3%</td><td class="mono cell-good">1.3%</td><td class="mono cell-warn">14.2%</td><td class="mono cell-bad">10.4%</td><td class="mono cell-good">16.1%</td><td class="mono cell-good">18.2%</td><td class="mono cell-warn">11.1%</td><td class="mono cell-bad">1.8%</td><td class="mono cell-warn">5.9%</td><td class="mono cell-bad">1.6%</td></tr><tr class="clickable" data-tabno="39712"><td><span class="rank-num">11.</span>Леонова Валерія Олегівна</td><td class="mono cell-bad">5.4%</td><td class="mono cell-bad">0.0%</td><td class="mono cell-bad">1.5%</td><td class="mono cell-bad">1.0%</td><td class="mono cell-good">27.2%</td><td class="mono cell-good">26.4%</td><td class="mono cell-good">28.6%</td><td class="mono cell-bad">2.0%</td><td class="mono cell-warn">5.7%</td><td class="mono cell-bad">1.7%</td></tr><tr class="clickable" data-tabno="39627"><td><span class="rank-num">12.</span>Чередниченко Євгеній Олександрович</td><td class="mono cell-good">27.1%</td><td class="mono cell-bad">0.0%</td><td class="mono cell-good">32.5%</td><td class="mono cell-bad">5.5%</td><td class="mono cell-bad">4.0%</td><td class="mono cell-bad">4.2%</td><td class="mono cell-good">13.3%</td><td class="mono cell-bad">2.0%</td><td class="mono cell-warn">6.4%</td><td class="mono cell-bad">0.9%</td></tr><tr class="clickable" data-tabno="39401"><td><span class="rank-num">13.</span>Батожок Іван Дмитрович</td><td class="mono cell-warn">13.6%</td><td class="mono cell-bad">0.0%</td><td class="mono cell-bad">11.3%</td><td class="mono cell-good">15.2%</td><td class="mono cell-good">15.9%</td><td class="mono cell-warn">13.2%</td><td class="mono cell-warn">12.0%</td><td class="mono cell-good">5.0%</td><td class="mono cell-good">10.1%</td><td class="mono cell-bad">0.9%</td></tr><tr class="clickable" data-tabno="39844"><td><span class="rank-num">14.</span>Бубенчикова Ганна Володимирівна</td><td class="mono cell-good">27.6%</td><td class="mono cell-bad">0.0%</td><td class="mono cell-good">20.0%</td><td class="mono cell-bad">2.3%</td><td class="mono cell-bad">3.4%</td><td class="mono cell-bad">11.0%</td><td class="mono cell-warn">10.7%</td><td class="mono cell-good">4.4%</td><td class="mono cell-good">19.3%</td><td class="mono cell-bad">0.9%</td></tr></tbody>
-            </table>
-          </div>
-          <div class="struct-mobile-wrap">
-            
-            <article class="emp-card struct-mobile-card" data-tabno="32238">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">1.</span>Харитонюк Максим Олегович</div>
-                  <div class="emp-meta">Кат. 1 • Виторг: 12 640 408 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>13.8%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.6%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>12.8%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>12.4%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>7.8%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>21.1%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>11.8%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>2.9%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>6.2%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.5%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="32237">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">2.</span>Харитонюк Альона Володимирівна</div>
-                  <div class="emp-meta">Кат. 2 • Виторг: 14 552 688 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>14.1%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>1.5%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>18.3%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>11.5%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>9.5%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.7%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.5%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>4.2%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>8.3%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>3.5%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="38985">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">3.</span>Ващенко Максим Геннадійович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 15 293 104 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>16.6%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>1.4%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>14.8%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>15.3%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>9.9%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.6%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.2%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>3.0%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>7.3%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.9%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="29187">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">4.</span>Крук Діана Олександрівна</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 16 042 974 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>11.7%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.1%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>17.6%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>13.1%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>13.2%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>16.8%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.4%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>2.1%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>5.7%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.3%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="36950">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">5.</span>Крупеня Ростислав Олександрович</div>
-                  <div class="emp-meta">Кат. 2 • Виторг: 12 801 632 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>12.9%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.6%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>22.2%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>13.3%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>9.2%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>15.7%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>12.4%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>2.1%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>7.0%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.0%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="38397">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">6.</span>Кухарський Сергій Сергійович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 10 944 438 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>15.3%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.9%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>19.1%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>22.2%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>6.5%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>10.3%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>9.8%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>3.5%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>8.1%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.3%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="34652">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">7.</span>Іванова Яна Володимирівна</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 10 441 652 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>16.7%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.4%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>11.2%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>8.9%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>13.7%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>16.5%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>17.9%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>3.9%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>7.4%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>1.7%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="38410">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">8.</span>Карук Кірілл Сергійович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 8 540 152 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>18.9%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.7%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>16.1%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>12.5%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>11.7%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>17.6%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>10.6%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>1.7%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>7.0%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>2.9%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="31797">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">9.</span>Смолякова Альона Євгеніївна</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 9 386 081 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>7.8%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.5%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>9.7%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>8.0%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>13.2%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>26.2%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>16.9%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>4.5%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>6.2%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>1.8%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="37874">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">10.</span>Пушкаревський Іван Анатолійович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 7 665 008 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>19.3%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>1.3%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>14.2%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>10.4%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>16.1%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>18.2%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>11.1%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>1.8%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>5.9%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>1.6%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="39712">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">11.</span>Леонова Валерія Олегівна</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 1 562 771 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>5.4%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.0%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>1.5%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>1.0%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>27.2%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>26.4%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>28.6%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>2.0%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>5.7%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>1.7%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="39627">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">12.</span>Чередниченко Євгеній Олександрович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 2 780 573 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>27.1%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.0%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>32.5%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>5.5%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>4.0%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>4.2%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.3%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>2.0%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>6.4%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>0.9%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="39401">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">13.</span>Батожок Іван Дмитрович</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 3 284 902 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill warn">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>13.6%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.0%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>11.3%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>15.2%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>15.9%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>13.2%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>12.0%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>5.0%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>10.1%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>0.9%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-            <article class="emp-card struct-mobile-card" data-tabno="39844">
-              <div class="emp-head">
-                <div>
-                  <div class="emp-name"><span class="rank-num">14.</span>Бубенчикова Ганна Володимирівна</div>
-                  <div class="emp-meta">Кат. 3 • Виторг: 324 901 ₴</div>
-                </div>
-              </div>
-              <div class="struct-card-grid">
-              <div class="struct-pill good">
-                <span class="sp-lbl">Tel + Inn</span>
-                <span class="sp-val mono">
-                  <span>27.6%</span>
-                  <span class="sp-avg">маг 15.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ref</span>
-                <span class="sp-val mono">
-                  <span>0.0%</span>
-                  <span class="sp-avg">маг 1.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Apple</span>
-                <span class="sp-val mono">
-                  <span>20.0%</span>
-                  <span class="sp-avg">маг 16.3%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">Ent + KT</span>
-                <span class="sp-val mono">
-                  <span>2.3%</span>
-                  <span class="sp-avg">маг 13.1%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">AV</span>
-                <span class="sp-val mono">
-                  <span>3.4%</span>
-                  <span class="sp-avg">маг 10.4%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">MDA (ВПТ)</span>
-                <span class="sp-val mono">
-                  <span>11.0%</span>
-                  <span class="sp-avg">маг 16.2%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill warn">
-                <span class="sp-lbl">SDA (ДПТ)</span>
-                <span class="sp-val mono">
-                  <span>10.7%</span>
-                  <span class="sp-avg">маг 12.8%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">Краса</span>
-                <span class="sp-val mono">
-                  <span>4.4%</span>
-                  <span class="sp-avg">маг 2.9%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill good">
-                <span class="sp-lbl">ACC + HOME</span>
-                <span class="sp-val mono">
-                  <span>19.3%</span>
-                  <span class="sp-avg">маг 7.0%</span>
-                </span>
-              </div>
-            
-              <div class="struct-pill bad">
-                <span class="sp-lbl">SER</span>
-                <span class="sp-val mono">
-                  <span>0.9%</span>
-                  <span class="sp-avg">маг 2.3%</span>
-                </span>
-              </div>
-            </div>
-            </article>
-          
-          </div>
-        </section>
+      <section id="viewStructureTable" class="table-wrap hidden"></section>
     </div>
   </main>
 
@@ -3543,11 +2276,11 @@
     <div class="modal">
       <div class="modal-head">
         <div>
-          <div id="modalEmpName" style="font-size:18px; font-weight:700;"></div>
-          <div id="modalEmpMeta" style="font-size:12px; color:#b5c3d1; margin-top:2px;"></div>
+          <div id="modalEmpName" style="font-size:18px; font-weight:700;">3. Ващенко Максим Геннадійович</div>
+          <div id="modalEmpMeta" style="font-size:12px; color:#b5c3d1; margin-top:2px;">Таб. № 38985 • Посада: Прод • Категорія: 3 (прогноз: 1) • Стаж: 2 міс.</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
-          <button class="btn btn-primary btn-sm" id="btnModalPin" type="button">★ Це я</button>
+          <button class="btn btn-primary btn-sm" id="btnModalPin" type="button">☆ Це я</button>
           <button class="btn btn-dark btn-sm" id="btnCloseModal" type="button">✕</button>
         </div>
       </div>
@@ -3613,7 +2346,6 @@
         defaultRemHours: $('defaultRemHours'),
         btnApplyAllHours: $('btnApplyAllHours'),
         empHoursGrid: $('empHoursGrid'),
-        pinnedBanner: $('pinnedBanner'),
         searchInput: $('searchInput'),
         catFilter: $('catFilter'),
         sortSelect: $('sortSelect'),
@@ -4184,6 +2916,10 @@
         });
 
         list.sort((a, b) => {
+          if (state.pinnedTabNo) {
+            if (a.tabNo === state.pinnedTabNo && b.tabNo !== state.pinnedTabNo) return -1;
+            if (b.tabNo === state.pinnedTabNo && a.tabNo !== state.pinnedTabNo) return 1;
+          }
           if (state.sortBy === 'rank') return a.rank - b.rank;
           if (state.sortBy === 'revHr') return b.norms.ttl.fact - a.norms.ttl.fact;
           if (state.sortBy === 'revTotal') return b.revenueTTL - a.revenueTTL;
@@ -4217,7 +2953,6 @@
 
         els.defaultRemHours.value = state.defaultRemainingHours;
         renderHoursGrid(employees);
-        renderPinnedBanner();
         renderActiveView();
       }
 
@@ -4240,68 +2975,12 @@
             const v = Math.max(0, parseFloat(e.target.value) || 0);
             state.remainingHours[e.target.dataset.tabno] = v;
             saveState();
-            renderPinnedBanner();
             renderActiveView();
           });
         });
       }
 
-      function renderPinnedBanner() {
-        const emp = state.pinnedTabNo ? state.data.employees.find(e => e.tabNo === state.pinnedTabNo) : null;
-        if (!emp) {
-          els.pinnedBanner.classList.add('hidden');
-          return;
-        }
-        const m = calcEmployeeMetrics(emp);
-        const ttl = m.norms.ttl;
-        const dailyTxt = ttl.dailyTarget !== null ? `${fmtInt(ttl.dailyTarget)} ₴` : 'Години закриті';
-        const diffDaily = ttl.dailyTarget !== null ? (ttl.dailyTarget - ttl.standardDaily) : 0;
-        const diffNote = ttl.dailyTarget !== null
-          ? (diffDaily > 0 ? `на ${fmtInt(diffDaily)} ₴ вище базової норми` : `на ${fmtInt(Math.abs(diffDaily))} ₴ нижче базової норми`)
-          : 'Планові години відпрацьовано';
 
-        els.pinnedBanner.classList.remove('hidden');
-        els.pinnedBanner.innerHTML = `
-          <div class="pinned-top">
-            <div>
-              <span class="pinned-badge">★ Мій профіль</span>
-              <div style="font-size:18px; font-weight:700; margin-top:4px;">${escHtml(emp.name)} <span style="font-size:12.5px; color:#9fb0c2; font-weight:500;">(Кат. ${emp.currentCat} → Ціль ${m.targetCat} кат.)</span></div>
-            </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-primary btn-sm" id="btnOpenPinned" type="button">Детальніше</button>
-              <button class="btn btn-dark btn-sm" id="btnUnpin" type="button">Відкріпити</button>
-            </div>
-          </div>
-          <div class="pinned-hero-row">
-            <div class="pinned-box highlight">
-              <div class="lbl">План на день — ${m.targetCat} кат.</div>
-              <div class="val mono">${dailyTxt}</div>
-              <div class="sub">${diffNote}</div>
-            </div>
-            <div class="pinned-box">
-              <div class="lbl">Залишок годин</div>
-              <div class="val mono">${fmtDec(m.hoursLeft, 0)} год</div>
-              <div class="sub">≈ ${fmtDec(m.shiftsLeft, 1)} роб. днів (по 8 год)</div>
-            </div>
-            <div class="pinned-box">
-              <div class="lbl">Факт виторгу / год</div>
-              <div class="val mono">${fmtInt(ttl.fact)} ₴</div>
-              <div class="sub">Норма ${m.targetCat} кат.: ${fmtInt(ttl.targetNorm)} ₴/год</div>
-            </div>
-            <div class="pinned-box">
-              <div class="lbl">Виконано норм атестації</div>
-              <div class="val mono">${m.metCount} з 6</div>
-              <div class="sub">КОП: ${fmtPct(emp.kopTotal, 1)} • Виторг: ${fmtInt(emp.revenueTTL)} ₴</div>
-            </div>
-          </div>
-        `;
-        $('btnOpenPinned').addEventListener('click', () => openModal(emp.tabNo));
-        $('btnUnpin').addEventListener('click', () => {
-          state.pinnedTabNo = null;
-          saveState();
-          renderAll();
-        });
-      }
 
       function renderActiveView() {
         const list = getFilteredEmployees();
@@ -4365,6 +3044,7 @@
 
           return `
             <article class="emp-card ${isPinned ? 'is-pinned' : ''}" data-tabno="${escHtml(emp.tabNo)}">
+              ${isPinned ? '<div style="display:flex;justify-content:space-between;align-items:center;"><span class="pinned-badge" style="background:var(--good-bg);color:var(--good-text);">★ Мій профіль</span></div>' : ''}
               <div class="emp-head">
                 <div>
                   <div class="emp-name"><span class="rank-num">${emp.rank}.</span>${escHtml(emp.name)}</div>
@@ -4678,7 +3358,6 @@
         state.catFilter = 'all';
         const fullList = getFilteredEmployees();
         renderAttestationCards(fullList);
-        renderStructureTable(fullList);
 
         const snapshot = {
           data: state.data,
@@ -4703,7 +3382,7 @@
         const attTbl = clone.querySelector('#viewAttestationTable');
         if (attTbl) attTbl.classList.add('hidden');
         const strTbl = clone.querySelector('#viewStructureTable');
-        if (strTbl) strTbl.classList.add('hidden');
+        if (strTbl) { strTbl.innerHTML = ''; strTbl.classList.add('hidden'); }
 
         // Clean modal/drawer/toast
         const hd = clone.querySelector('#hoursDrawer');

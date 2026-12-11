@@ -517,16 +517,25 @@
     /* Key Base Numbers */
     .emp-stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
       background: #f7f9fc;
       border-radius: 12px;
-      padding: 8px 10px;
-      border: 1px solid #e6ecf2;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
     }
-    @media (max-width: 480px) { .emp-stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat-item .s-lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
-    .stat-item .s-val { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .stat-item:nth-child(odd) {
+      border-right: 1px solid #e2e8f0;
+      padding-right: 10px;
+    }
+    .stat-item .s-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-item .s-val { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; }
 
     /* Daily 8h Callout inside Card */
     .daily-callout {
@@ -881,6 +890,38 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Pull-to-refresh indicator */
+    .ptr-bar {
+      height: 0;
+      overflow: hidden;
+      background: var(--dark);
+      color: #7df26b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: height 0.15s ease;
+    }
+    .btn-refresh {
+      background: var(--dark-2);
+      color: #e6edf3;
+      border: 1px solid #36414d;
+      border-radius: 10px;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn-refresh:hover { background: #2f3a46; }
     /* In exported read-only mode, hide admin controls & duplicate Structure % tab */
     .snapshot-mode .js-only,
     .snapshot-mode .snapshot-hide { display: none !important; }
@@ -905,6 +946,7 @@
     </symbol>
   </svg>
 
+  <div id="ptrBar" class="ptr-bar">↻ Потягніть вниз для оновлення</div>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -919,6 +961,7 @@
           <div class="brand-title oswald" id="topbarTitle">Миколаїв-2 Рейтинг торгового персоналу</div>
           <div class="brand-sub" id="topbarSub">Період продажів: 01.10.2026 - 10.12.2026 • 14 співробітників</div>
         </div>
+        <button class="btn-refresh" id="btnRefreshApp" type="button" title="Оновити дані">↻</button>
       </div>
       <div class="topbar-actions js-only" id="topbarActions">
         <button class="btn btn-dark" id="btnHoursPanel" type="button">⏱ Залишок годин</button>
@@ -1125,33 +1168,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 47 034</div>
-                <div class="nc-target mono">Ціль: 37 154</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 376 272</div>
+                <div class="nc-target mono">Ціль: 297 232</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 939</div>
-                <div class="nc-target mono">Ціль: 2 656</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 512</div>
+                <div class="nc-target mono">Ціль: 21 248</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 188</div>
-                <div class="nc-target mono">Ціль: 997</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 504</div>
+                <div class="nc-target mono">Ціль: 7 976</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 427</div>
-                <div class="nc-target mono">Ціль: 11 105</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 131 416</div>
+                <div class="nc-target mono">Ціль: 88 840</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 944</div>
-                <div class="nc-target mono">Ціль: 5 068</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 55 552</div>
+                <div class="nc-target mono">Ціль: 40 544</div>
               </div>
             
               <div class="norm-chip good">
@@ -1211,33 +1254,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 40 993</div>
-                <div class="nc-target mono">Ціль: 34 111</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 327 944</div>
+                <div class="nc-target mono">Ціль: 272 888</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 404</div>
-                <div class="nc-target mono">Ціль: 2 445</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 27 232</div>
+                <div class="nc-target mono">Ціль: 19 560</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 415</div>
-                <div class="nc-target mono">Ціль: 914</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 320</div>
+                <div class="nc-target mono">Ціль: 7 312</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 803</div>
-                <div class="nc-target mono">Ціль: 10 148</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 94 424</div>
+                <div class="nc-target mono">Ціль: 81 184</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 217</div>
-                <div class="nc-target mono">Ціль: 4 799</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 57 736</div>
+                <div class="nc-target mono">Ціль: 38 392</div>
               </div>
             
               <div class="norm-chip good">
@@ -1297,33 +1340,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 36 412</div>
-                <div class="nc-target mono">Ціль: 33 892</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 291 296</div>
+                <div class="nc-target mono">Ціль: 271 136</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 649</div>
-                <div class="nc-target mono">Ціль: 2 429</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 21 192</div>
+                <div class="nc-target mono">Ціль: 19 432</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 071</div>
-                <div class="nc-target mono">Ціль: 908</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 8 568</div>
+                <div class="nc-target mono">Ціль: 7 264</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 871</div>
-                <div class="nc-target mono">Ціль: 10 079</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 94 968</div>
+                <div class="nc-target mono">Ціль: 80 632</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 912</div>
-                <div class="nc-target mono">Ціль: 4 778</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 47 296</div>
+                <div class="nc-target mono">Ціль: 38 224</div>
               </div>
             
               <div class="norm-chip good">
@@ -1383,33 +1426,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 42 358</div>
-                <div class="nc-target mono">Ціль: 33 501</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 338 864</div>
+                <div class="nc-target mono">Ціль: 268 008</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 395</div>
-                <div class="nc-target mono">Ціль: 2 398</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 19 160</div>
+                <div class="nc-target mono">Ціль: 19 184</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 978</div>
-                <div class="nc-target mono">Ціль: 898</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 824</div>
+                <div class="nc-target mono">Ціль: 7 184</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 985</div>
-                <div class="nc-target mono">Ціль: 9 956</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 103 880</div>
+                <div class="nc-target mono">Ціль: 79 648</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 555</div>
-                <div class="nc-target mono">Ціль: 4 738</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 52 440</div>
+                <div class="nc-target mono">Ціль: 37 904</div>
               </div>
             
               <div class="norm-chip bad">
@@ -1469,33 +1512,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 34 229</div>
-                <div class="nc-target mono">Ціль: 33 040</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 273 832</div>
+                <div class="nc-target mono">Ціль: 264 320</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 407</div>
-                <div class="nc-target mono">Ціль: 2 370</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 19 256</div>
+                <div class="nc-target mono">Ціль: 18 960</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 676</div>
-                <div class="nc-target mono">Ціль: 885</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 408</div>
+                <div class="nc-target mono">Ціль: 7 080</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 362</div>
-                <div class="nc-target mono">Ціль: 9 811</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 74 896</div>
+                <div class="nc-target mono">Ціль: 78 488</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 957</div>
-                <div class="nc-target mono">Ціль: 4 703</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 39 656</div>
+                <div class="nc-target mono">Ціль: 37 624</div>
               </div>
             
               <div class="norm-chip good">
@@ -1555,33 +1598,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 29 342</div>
-                <div class="nc-target mono">Ціль: 32 509</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 234 736</div>
+                <div class="nc-target mono">Ціль: 260 072</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 371</div>
-                <div class="nc-target mono">Ціль: 2 305</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 18 968</div>
+                <div class="nc-target mono">Ціль: 18 440</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 680</div>
-                <div class="nc-target mono">Ціль: 873</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 440</div>
+                <div class="nc-target mono">Ціль: 6 984</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 084</div>
-                <div class="nc-target mono">Ціль: 9 647</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 72 672</div>
+                <div class="nc-target mono">Ціль: 77 176</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 902</div>
-                <div class="nc-target mono">Ціль: 4 609</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 31 216</div>
+                <div class="nc-target mono">Ціль: 36 872</div>
               </div>
             
               <div class="norm-chip good">
@@ -1641,33 +1684,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 26 929</div>
-                <div class="nc-target mono">Ціль: 33 194</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 215 432</div>
+                <div class="nc-target mono">Ціль: 265 552</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 997</div>
-                <div class="nc-target mono">Ціль: 2 404</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 15 976</div>
+                <div class="nc-target mono">Ціль: 19 232</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 469</div>
-                <div class="nc-target mono">Ціль: 887</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 752</div>
+                <div class="nc-target mono">Ціль: 7 096</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 583</div>
-                <div class="nc-target mono">Ціль: 9 857</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 76 664</div>
+                <div class="nc-target mono">Ціль: 78 856</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 887</div>
-                <div class="nc-target mono">Ціль: 4 758</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 47 096</div>
+                <div class="nc-target mono">Ціль: 38 064</div>
               </div>
             
               <div class="norm-chip bad">
@@ -1727,33 +1770,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 772</div>
-                <div class="nc-target mono">Ціль: 26 020</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 190 176</div>
+                <div class="nc-target mono">Ціль: 208 160</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 675</div>
-                <div class="nc-target mono">Ціль: 1 844</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 13 400</div>
+                <div class="nc-target mono">Ціль: 14 752</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 681</div>
-                <div class="nc-target mono">Ціль: 606</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 448</div>
+                <div class="nc-target mono">Ціль: 4 848</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 8 599</div>
-                <div class="nc-target mono">Ціль: 7 693</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 68 792</div>
+                <div class="nc-target mono">Ціль: 61 544</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 926</div>
-                <div class="nc-target mono">Ціль: 3 600</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 408</div>
+                <div class="nc-target mono">Ціль: 28 800</div>
               </div>
             
               <div class="norm-chip good">
@@ -1813,33 +1856,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 944</div>
-                <div class="nc-target mono">Ціль: 24 983</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 191 552</div>
+                <div class="nc-target mono">Ціль: 199 864</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 480</div>
-                <div class="nc-target mono">Ціль: 1 748</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 840</div>
+                <div class="nc-target mono">Ціль: 13 984</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 425</div>
-                <div class="nc-target mono">Ціль: 583</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 400</div>
+                <div class="nc-target mono">Ціль: 4 664</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 059</div>
-                <div class="nc-target mono">Ціль: 7 355</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 56 472</div>
+                <div class="nc-target mono">Ціль: 58 840</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 122</div>
-                <div class="nc-target mono">Ціль: 3 453</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 40 976</div>
+                <div class="nc-target mono">Ціль: 27 624</div>
               </div>
             
               <div class="norm-chip good">
@@ -1899,33 +1942,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 603</div>
-                <div class="nc-target mono">Ціль: 25 726</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 188 824</div>
+                <div class="nc-target mono">Ціль: 205 808</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 402</div>
-                <div class="nc-target mono">Ціль: 1 795</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 216</div>
+                <div class="nc-target mono">Ціль: 14 360</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 377</div>
-                <div class="nc-target mono">Ціль: 601</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 016</div>
+                <div class="nc-target mono">Ціль: 4 808</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 187</div>
-                <div class="nc-target mono">Ціль: 7 600</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 73 496</div>
+                <div class="nc-target mono">Ціль: 60 800</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 042</div>
-                <div class="nc-target mono">Ціль: 3 526</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 24 336</div>
+                <div class="nc-target mono">Ціль: 28 208</div>
               </div>
             
               <div class="norm-chip bad">
@@ -1985,33 +2028,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 111</div>
-                <div class="nc-target mono">Ціль: 29 767</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 128 888</div>
+                <div class="nc-target mono">Ціль: 238 136</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 924</div>
-                <div class="nc-target mono">Ціль: 2 075</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 392</div>
+                <div class="nc-target mono">Ціль: 16 600</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 277</div>
-                <div class="nc-target mono">Ціль: 698</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 216</div>
+                <div class="nc-target mono">Ціль: 5 584</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 436</div>
-                <div class="nc-target mono">Ціль: 8 933</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 59 488</div>
+                <div class="nc-target mono">Ціль: 71 464</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 933</div>
-                <div class="nc-target mono">Ціль: 3 958</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 39 464</div>
+                <div class="nc-target mono">Ціль: 31 664</div>
               </div>
             
               <div class="norm-chip good">
@@ -2071,33 +2114,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 15 174</div>
-                <div class="nc-target mono">Ціль: 30 282</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 121 392</div>
+                <div class="nc-target mono">Ціль: 242 256</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 967</div>
-                <div class="nc-target mono">Ціль: 2 189</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 736</div>
+                <div class="nc-target mono">Ціль: 17 512</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 132</div>
-                <div class="nc-target mono">Ціль: 704</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 056</div>
+                <div class="nc-target mono">Ціль: 5 632</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 303</div>
-                <div class="nc-target mono">Ціль: 9 091</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 34 424</div>
+                <div class="nc-target mono">Ціль: 72 728</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 325</div>
-                <div class="nc-target mono">Ціль: 4 130</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 18 600</div>
+                <div class="nc-target mono">Ціль: 33 040</div>
               </div>
             
               <div class="norm-chip bad">
@@ -2157,33 +2200,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 794</div>
-                <div class="nc-target mono">Ціль: 28 551</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 102 352</div>
+                <div class="nc-target mono">Ціль: 228 408</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 287</div>
-                <div class="nc-target mono">Ціль: 2 025</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 296</div>
+                <div class="nc-target mono">Ціль: 16 200</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 111</div>
-                <div class="nc-target mono">Ціль: 666</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 888</div>
+                <div class="nc-target mono">Ціль: 5 328</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 763</div>
-                <div class="nc-target mono">Ціль: 8 527</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 38 104</div>
+                <div class="nc-target mono">Ціль: 68 216</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 183</div>
-                <div class="nc-target mono">Ціль: 3 880</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 17 464</div>
+                <div class="nc-target mono">Ціль: 31 040</div>
               </div>
             
               <div class="norm-chip bad">
@@ -2243,33 +2286,33 @@
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 153</div>
-                <div class="nc-target mono">Ціль: 32 600</div>
+                <div class="nc-name">Виторг TTL (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 81 224</div>
+                <div class="nc-target mono">Ціль: 260 800</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 959</div>
-                <div class="nc-target mono">Ціль: 2 700</div>
+                <div class="nc-name">ACC + HOME (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 15 672</div>
+                <div class="nc-target mono">Ціль: 21 600</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси) (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 95</div>
-                <div class="nc-target mono">Ціль: 735</div>
+                <div class="nc-name">SER (Сервіси) (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 760</div>
+                <div class="nc-target mono">Ціль: 5 880</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 929</div>
-                <div class="nc-target mono">Ціль: 9 800</div>
+                <div class="nc-name">КРАЩ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 31 432</div>
+                <div class="nc-target mono">Ціль: 78 400</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ (₴/год)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 534</div>
-                <div class="nc-target mono">Ціль: 4 900</div>
+                <div class="nc-name">ДПТ (₴/день)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 272</div>
+                <div class="nc-target mono">Ціль: 39 200</div>
               </div>
             
               <div class="norm-chip good">
@@ -2298,7 +2341,208 @@
               </div>
             </article>
           </section>
-      <section id="viewAttestationTable" class="table-wrap hidden"></section>
+      <section id="viewAttestationTable" class="table-wrap compact-table hidden">
+          <table>
+            <thead><tr><th class="sortable" data-sort="name">Співробітник</th><th class="sortable" data-sort="cat">Кат.</th><th class="sortable" data-sort="hours">Табель /<br>Зал. (год)</th><th class="sortable" data-sort="revTotal">Виторг<br>TTL</th><th class="sortable" data-sort="kop">КОП</th><th class="sortable" data-sort="ttl">Виторг/год<br>(ціль)</th><th class="sortable" data-sort="acc">ACC+<br>HOME</th><th class="sortable" data-sort="ser">SER</th><th class="sortable" data-sort="krash">КРАЩ</th><th class="sortable" data-sort="dpt">ДПТ</th><th class="sortable" data-sort="feed">FEED</th></tr></thead>
+            <tbody>
+            <tr class="clickable" data-tabno="32238">
+              <td title="Харитонюк Максим Олегович"><span class="rank-num">1.</span>Харитонюк Максим Олегович</td>
+              <td class="mono">1→1</td>
+              <td class="mono">269/128</td>
+              <td class="mono">12 640 408</td>
+              <td class="mono">53.7%</td>
+              <td class="mono cell-good">47 034 (37 154)</td>
+              <td class="mono cell-good">2 939</td>
+              <td class="mono cell-good">1 188</td>
+              <td class="mono cell-good">16 427</td>
+              <td class="mono cell-good">6 944</td>
+              <td class="mono cell-good">92%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="32237">
+              <td title="Харитонюк Альона Володимирівна"><span class="rank-num">2.</span>Харитонюк Альона Володимирівна</td>
+              <td class="mono">2→1</td>
+              <td class="mono">355/120</td>
+              <td class="mono">14 552 688</td>
+              <td class="mono">55.1%</td>
+              <td class="mono cell-good">40 993 (34 111)</td>
+              <td class="mono cell-good">3 404</td>
+              <td class="mono cell-good">1 415</td>
+              <td class="mono cell-good">11 803</td>
+              <td class="mono cell-good">7 217</td>
+              <td class="mono cell-good">92%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="38985">
+              <td title="Ващенко Максим Геннадійович"><span class="rank-num">3.</span>Ващенко Максим Геннадійович</td>
+              <td class="mono">3→1</td>
+              <td class="mono">420/128</td>
+              <td class="mono">15 293 104</td>
+              <td class="mono">54.6%</td>
+              <td class="mono cell-good">36 412 (33 892)</td>
+              <td class="mono cell-good">2 649</td>
+              <td class="mono cell-good">1 071</td>
+              <td class="mono cell-good">11 871</td>
+              <td class="mono cell-good">5 912</td>
+              <td class="mono cell-good">96%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="29187">
+              <td title="Крук Діана Олександрівна"><span class="rank-num">4.</span>Крук Діана Олександрівна</td>
+              <td class="mono">3→2</td>
+              <td class="mono">379/136</td>
+              <td class="mono">16 042 974</td>
+              <td class="mono">47.8%</td>
+              <td class="mono cell-good">42 358 (33 501)</td>
+              <td class="mono cell-warn">2 395</td>
+              <td class="mono cell-good">978</td>
+              <td class="mono cell-good">12 985</td>
+              <td class="mono cell-good">6 555</td>
+              <td class="mono cell-bad">69%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="36950">
+              <td title="Крупеня Ростислав Олександрович"><span class="rank-num">5.</span>Крупеня Ростислав Олександрович</td>
+              <td class="mono">2→2</td>
+              <td class="mono">374/128</td>
+              <td class="mono">12 801 632</td>
+              <td class="mono">45.2%</td>
+              <td class="mono cell-good">34 229 (33 040)</td>
+              <td class="mono cell-good">2 407</td>
+              <td class="mono cell-bad">676</td>
+              <td class="mono cell-warn">9 362</td>
+              <td class="mono cell-good">4 957</td>
+              <td class="mono cell-good">97%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="38397">
+              <td title="Кухарський Сергій Сергійович"><span class="rank-num">6.</span>Кухарський Сергій Сергійович</td>
+              <td class="mono">3→2</td>
+              <td class="mono">373/112</td>
+              <td class="mono">10 944 438</td>
+              <td class="mono">43.2%</td>
+              <td class="mono cell-warn">29 342 (32 509)</td>
+              <td class="mono cell-good">2 371</td>
+              <td class="mono cell-bad">680</td>
+              <td class="mono cell-warn">9 084</td>
+              <td class="mono cell-bad">3 902</td>
+              <td class="mono cell-good">92%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="34652">
+              <td title="Іванова Яна Володимирівна"><span class="rank-num">7.</span>Іванова Яна Володимирівна</td>
+              <td class="mono">3→3</td>
+              <td class="mono">388/120</td>
+              <td class="mono">10 441 652</td>
+              <td class="mono">42.0%</td>
+              <td class="mono cell-bad">26 929 (33 194)</td>
+              <td class="mono cell-bad">1 997</td>
+              <td class="mono cell-bad">469</td>
+              <td class="mono cell-warn">9 583</td>
+              <td class="mono cell-good">5 887</td>
+              <td class="mono cell-bad">59%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="38410">
+              <td title="Карук Кірілл Сергійович"><span class="rank-num">8.</span>Карук Кірілл Сергійович</td>
+              <td class="mono">3→3</td>
+              <td class="mono">359/112</td>
+              <td class="mono">8 540 152</td>
+              <td class="mono">34.7%</td>
+              <td class="mono cell-warn">23 772 (26 020)</td>
+              <td class="mono cell-warn">1 675</td>
+              <td class="mono cell-good">681</td>
+              <td class="mono cell-good">8 599</td>
+              <td class="mono cell-bad">2 926</td>
+              <td class="mono cell-good">93%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="31797">
+              <td title="Смолякова Альона Євгеніївна"><span class="rank-num">9.</span>Смолякова Альона Євгеніївна</td>
+              <td class="mono">3→3</td>
+              <td class="mono">392/128</td>
+              <td class="mono">9 386 081</td>
+              <td class="mono">39.9%</td>
+              <td class="mono cell-warn">23 944 (24 983)</td>
+              <td class="mono cell-bad">1 480</td>
+              <td class="mono cell-bad">425</td>
+              <td class="mono cell-warn">7 059</td>
+              <td class="mono cell-good">5 122</td>
+              <td class="mono cell-good">93%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="37874">
+              <td title="Пушкаревський Іван Анатолійович"><span class="rank-num">10.</span>Пушкаревський Іван Анатолійович</td>
+              <td class="mono">3→3</td>
+              <td class="mono">325/128</td>
+              <td class="mono">7 665 008</td>
+              <td class="mono">28.4%</td>
+              <td class="mono cell-warn">23 603 (25 726)</td>
+              <td class="mono cell-bad">1 402</td>
+              <td class="mono cell-bad">377</td>
+              <td class="mono cell-good">9 187</td>
+              <td class="mono cell-warn">3 042</td>
+              <td class="mono cell-bad">45%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="39712">
+              <td title="Леонова Валерія Олегівна"><span class="rank-num">11.</span>Леонова Валерія Олегівна</td>
+              <td class="mono">3→3</td>
+              <td class="mono">97/120</td>
+              <td class="mono">1 562 771</td>
+              <td class="mono">25.3%</td>
+              <td class="mono cell-bad">16 111 (29 767)</td>
+              <td class="mono cell-bad">924</td>
+              <td class="mono cell-bad">277</td>
+              <td class="mono cell-bad">7 436</td>
+              <td class="mono cell-good">4 933</td>
+              <td class="mono cell-good">100%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="39627">
+              <td title="Чередниченко Євгеній Олександрович"><span class="rank-num">12.</span>Чередниченко Євгеній Олександрович</td>
+              <td class="mono">3→3</td>
+              <td class="mono">183/120</td>
+              <td class="mono">2 780 573</td>
+              <td class="mono">24.3%</td>
+              <td class="mono cell-bad">15 174 (30 282)</td>
+              <td class="mono cell-bad">967</td>
+              <td class="mono cell-bad">132</td>
+              <td class="mono cell-bad">4 303</td>
+              <td class="mono cell-bad">2 325</td>
+              <td class="mono cell-bad">1%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="39401">
+              <td title="Батожок Іван Дмитрович"><span class="rank-num">13.</span>Батожок Іван Дмитрович</td>
+              <td class="mono">3→3</td>
+              <td class="mono">257/112</td>
+              <td class="mono">3 284 902</td>
+              <td class="mono">27.8%</td>
+              <td class="mono cell-bad">12 794 (28 551)</td>
+              <td class="mono cell-bad">1 287</td>
+              <td class="mono cell-bad">111</td>
+              <td class="mono cell-bad">4 763</td>
+              <td class="mono cell-bad">2 183</td>
+              <td class="mono cell-bad">0%</td>
+            </tr>
+          
+            <tr class="clickable" data-tabno="39844">
+              <td title="Бубенчикова Ганна Володимирівна"><span class="rank-num">14.</span>Бубенчикова Ганна Володимирівна</td>
+              <td class="mono">3→3</td>
+              <td class="mono">32/128</td>
+              <td class="mono">324 901</td>
+              <td class="mono">25.3%</td>
+              <td class="mono cell-bad">10 153 (32 600)</td>
+              <td class="mono cell-bad">1 959</td>
+              <td class="mono cell-bad">95</td>
+              <td class="mono cell-bad">3 929</td>
+              <td class="mono cell-bad">1 534</td>
+              <td class="mono cell-good">100%</td>
+            </tr>
+          </tbody>
+          </table>
+        </section>
       <section id="viewStructureTable" class="table-wrap hidden"></section>
     </div>
   </main>
@@ -3075,9 +3319,9 @@
 
           const miniChips = NORM_META.map(nm => {
             const nr = m.norms[nm.key];
-            const factStr = nm.isMoney ? fmtInt(nr.fact) : fmtPct(nr.fact, 0);
-            const normStr = nm.isMoney ? fmtInt(nr.targetNorm) : fmtPct(nr.targetNorm, 0);
-            const titleStr = nm.isMoney ? `${nm.name} (₴/год)` : nm.name;
+            const factStr = nm.isMoney ? fmtInt(nr.fact * 8) : fmtPct(nr.fact, 0);
+            const normStr = nm.isMoney ? fmtInt(nr.targetNorm * 8) : fmtPct(nr.targetNorm, 0);
+            const titleStr = nm.isMoney ? `${nm.name} (₴/день)` : nm.name;
             return `
               <div class="norm-chip ${nr.status}">
                 <div class="nc-name">${titleStr}</div>
@@ -3577,6 +3821,56 @@
         const emp = state.data.employees.find(e => e.tabNo === state.modalTabNo);
         if (emp) renderModalContent(emp);
         renderAll();
+      });
+
+      function refreshApp() {
+        const base = window.location.href.split('?')[0].split('#')[0];
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          window.location.replace(base + '?v=' + Date.now());
+        } else {
+          window.location.reload();
+        }
+      }
+
+      const btnRefresh = $('btnRefreshApp');
+      if (btnRefresh) btnRefresh.addEventListener('click', refreshApp);
+
+      // Pull-to-refresh on touch devices when at top of page
+      const ptrBar = $('ptrBar');
+      let ptrStartY = 0;
+      let ptrPulling = false;
+      let ptrDist = 0;
+      document.addEventListener('touchstart', (e) => {
+        if (window.scrollY <= 0 && e.touches.length === 1) {
+          ptrStartY = e.touches[0].clientY;
+          ptrPulling = true;
+          ptrDist = 0;
+        }
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!ptrPulling || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - ptrStartY;
+        if (dy > 10 && window.scrollY <= 0) {
+          ptrDist = Math.min(80, dy * 0.5);
+          if (ptrBar) {
+            ptrBar.style.height = ptrDist + 'px';
+            ptrBar.textContent = ptrDist >= 55 ? '↻ Відпустіть для оновлення' : '↻ Потягніть вниз для оновлення';
+          }
+        } else if (dy < 0) {
+          ptrPulling = false;
+          if (ptrBar) ptrBar.style.height = '0px';
+        }
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (!ptrPulling) return;
+        ptrPulling = false;
+        if (ptrDist >= 55) {
+          if (ptrBar) ptrBar.textContent = '↻ Оновлення...';
+          refreshApp();
+        } else if (ptrBar) {
+          ptrBar.style.height = '0px';
+        }
+        ptrDist = 0;
       });
 
       loadState();

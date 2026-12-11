@@ -689,8 +689,11 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow-x: auto;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table { width: auto; border-collapse: collapse; font-size: 13px; }
     thead th {
       background: var(--dark);
       color: #fff;
@@ -729,9 +732,9 @@
       z-index: 2;
       background: #ffffff;
       font-weight: 600;
-      padding-left: 14px;
-      min-width: 240px;
-      max-width: 280px;
+      padding-left: 12px;
+      padding-right: 12px;
+      max-width: 260px;
       overflow: hidden;
       text-overflow: ellipsis;
       border-right: 2px solid #cbd5e1;
@@ -748,6 +751,28 @@
       border-bottom: 2px solid var(--dark);
     }
     tbody tr.clickable { cursor: pointer; }
+    thead th.sortable { cursor: pointer; user-select: none; }
+    thead th.sortable:hover { background: #26303a; }
+    .sort-ind { font-size: 10px; margin-left: 3px; color: #7df26b; }
+    .compact-table table { font-size: 12.5px; width: auto; }
+    .compact-table thead th {
+      padding: 8px 9px;
+      white-space: normal;
+      line-height: 1.2;
+      font-size: 12px;
+    }
+    .compact-table tbody td {
+      padding: 8px 9px;
+      font-size: 12.5px;
+    }
+    .compact-table tbody td:first-child,
+    .compact-table thead th:first-child {
+      min-width: auto;
+      max-width: 240px;
+      padding-left: 12px;
+      padding-right: 12px;
+      white-space: nowrap;
+    }
     .cell-good { background: var(--good-bg) !important; color: var(--good-text); font-weight: 700; }
     .cell-warn { background: var(--warn-bg) !important; color: var(--warn-text); font-weight: 700; }
     .cell-bad { background: var(--bad-bg) !important; color: var(--bad-text); font-weight: 700; }
@@ -880,7 +905,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title oswald" id="topbarTitle">Магазин — Атестація</div>
+          <div class="brand-title oswald" id="topbarTitle">Миколаїв-2 Рейтинг торгового персоналу</div>
           <div class="brand-sub" id="topbarSub">Період продажів: 01.10.2026 - 10.12.2026 • 14 співробітників</div>
         </div>
       </div>
@@ -915,12 +940,7 @@
       <section id="hoursDrawer" class="drawer js-only">
         <div class="drawer-head">
           <div class="drawer-title">⏱ Залишок годин до кінця кварталу (для розрахунку плану на день)</div>
-          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-            <label style="font-size:12px; color:var(--muted); font-weight:600;" for="defaultRemHours">Базово всім:</label>
-            <input id="defaultRemHours" type="number" min="0" max="600" step="1" value="80" style="width:76px; min-height:32px; padding:4px 8px; border-radius:8px; border:1px solid var(--border); font-weight:700;">
-            <button class="btn btn-primary btn-sm" id="btnApplyAllHours" type="button">Застосувати всім</button>
-            <button class="btn btn-outline btn-sm" id="btnCloseHours" type="button">Згорнути</button>
-          </div>
+          <button class="btn btn-outline btn-sm" id="btnCloseHours" type="button">Згорнути</button>
         </div>
         <div id="empHoursGrid" class="emp-hours-grid">
             <div class="emp-hour-row">
@@ -1086,46 +1106,46 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">131 279 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">47 034</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 47 034</div>
                 <div class="nc-target mono">Ціль: 37 154</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">2 939</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 939</div>
                 <div class="nc-target mono">Ціль: 2 656</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">1 188</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 188</div>
                 <div class="nc-target mono">Ціль: 997</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">16 427</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 427</div>
                 <div class="nc-target mono">Ціль: 11 105</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">6 944</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 944</div>
                 <div class="nc-target mono">Ціль: 5 068</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">92%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 92%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1172,46 +1192,46 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">110 014 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub">Залишилось 120 год (15 дн.)</div>
+                <div class="dc-sub"><div>Залишилось 120 год (15 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">40 993</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 40 993</div>
                 <div class="nc-target mono">Ціль: 34 111</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">3 404</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 404</div>
                 <div class="nc-target mono">Ціль: 2 445</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">1 415</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 415</div>
                 <div class="nc-target mono">Ціль: 914</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">11 803</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 803</div>
                 <div class="nc-target mono">Ціль: 10 148</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">7 217</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 217</div>
                 <div class="nc-target mono">Ціль: 4 799</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">92%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 92%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1258,46 +1278,46 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">204 986 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">36 412</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 36 412</div>
                 <div class="nc-target mono">Ціль: 33 892</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">2 649</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 649</div>
                 <div class="nc-target mono">Ціль: 2 429</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">1 071</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 071</div>
                 <div class="nc-target mono">Ціль: 908</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">11 871</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 11 871</div>
                 <div class="nc-target mono">Ціль: 10 079</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">5 912</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 912</div>
                 <div class="nc-target mono">Ціль: 4 778</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">96%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 96%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1342,48 +1362,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">30.4%</div></div>
               </div>
 
-              <div class="daily-callout good">
+              <div class="daily-callout warn">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">70 679 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Виконано 4 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 136 год (17 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>ACC + HOME, FEED</b></div><div>Залишилось 136 год (17 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">42 358</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 42 358</div>
                 <div class="nc-target mono">Ціль: 33 501</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">2 395</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 395</div>
                 <div class="nc-target mono">Ціль: 2 398</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">978</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 978</div>
                 <div class="nc-target mono">Ціль: 898</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">12 985</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 985</div>
                 <div class="nc-target mono">Ціль: 9 956</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">6 555</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 555</div>
                 <div class="nc-target mono">Ціль: 4 738</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">69%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 69%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1428,48 +1448,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">29.8%</div></div>
               </div>
 
-              <div class="daily-callout good">
+              <div class="daily-callout warn">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">236 527 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Виконано 4 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>SER, КРАЩ</b></div><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">34 229</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 34 229</div>
                 <div class="nc-target mono">Ціль: 33 040</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">2 407</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 407</div>
                 <div class="nc-target mono">Ціль: 2 370</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">676</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 676</div>
                 <div class="nc-target mono">Ціль: 885</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">9 362</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 362</div>
                 <div class="nc-target mono">Ціль: 9 811</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">4 957</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 957</div>
                 <div class="nc-target mono">Ціль: 4 703</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">97%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 97%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1514,48 +1534,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">37.2%</div></div>
               </div>
 
-              <div class="daily-callout warn">
+              <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">344 450 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 112 год (14 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ, ДПТ</b></div><div>Залишилось 112 год (14 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">29 342</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 29 342</div>
                 <div class="nc-target mono">Ціль: 32 509</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">2 371</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 371</div>
                 <div class="nc-target mono">Ціль: 2 305</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">680</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 680</div>
                 <div class="nc-target mono">Ціль: 873</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">9 084</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 084</div>
                 <div class="nc-target mono">Ціль: 9 647</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">3 902</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 902</div>
                 <div class="nc-target mono">Ціль: 4 609</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">92%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 92%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1602,46 +1622,46 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 1 кат.)</div>
-                  <div class="dc-val mono">427 502 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 120 год (15 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, FEED</b></div><div>Залишилось 120 год (15 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">26 929</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 26 929</div>
                 <div class="nc-target mono">Ціль: 33 194</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 997</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 997</div>
                 <div class="nc-target mono">Ціль: 2 404</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">469</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 469</div>
                 <div class="nc-target mono">Ціль: 887</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">9 583</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 583</div>
                 <div class="nc-target mono">Ціль: 9 857</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">5 887</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 887</div>
                 <div class="nc-target mono">Ціль: 4 758</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">59%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 59%</div>
                 <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
@@ -1686,48 +1706,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">28.3%</div></div>
               </div>
 
-              <div class="daily-callout warn">
+              <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">265 845 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 3 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 112 год (14 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, ДПТ</b></div><div>Залишилось 112 год (14 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">23 772</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 772</div>
                 <div class="nc-target mono">Ціль: 26 020</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 675</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 675</div>
                 <div class="nc-target mono">Ціль: 1 844</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">681</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 681</div>
                 <div class="nc-target mono">Ціль: 606</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">8 599</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 8 599</div>
                 <div class="nc-target mono">Ціль: 7 693</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">2 926</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 926</div>
                 <div class="nc-target mono">Ціль: 3 600</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">93%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 93%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -1772,48 +1792,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">27.3%</div></div>
               </div>
 
-              <div class="daily-callout warn">
+              <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">225 320 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">23 944</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 944</div>
                 <div class="nc-target mono">Ціль: 24 983</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 480</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 480</div>
                 <div class="nc-target mono">Ціль: 1 748</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">425</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 425</div>
                 <div class="nc-target mono">Ціль: 583</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">7 059</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 059</div>
                 <div class="nc-target mono">Ціль: 7 355</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">5 122</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 122</div>
                 <div class="nc-target mono">Ціль: 3 453</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">93%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 93%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -1858,48 +1878,48 @@
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">19.3%</div></div>
               </div>
 
-              <div class="daily-callout warn">
+              <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">248 898 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, ДПТ, FEED</b></div><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">23 603</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 603</div>
                 <div class="nc-target mono">Ціль: 25 726</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 402</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 402</div>
                 <div class="nc-target mono">Ціль: 1 795</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">377</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 377</div>
                 <div class="nc-target mono">Ціль: 601</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">9 187</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 187</div>
                 <div class="nc-target mono">Ціль: 7 600</div>
               </div>
             
               <div class="norm-chip warn">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">3 042</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 042</div>
                 <div class="nc-target mono">Ціль: 3 526</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">45%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 45%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -1946,46 +1966,46 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">326 445 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 120 год (15 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 120 год (15 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">16 111</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 111</div>
                 <div class="nc-target mono">Ціль: 29 767</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">924</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 924</div>
                 <div class="nc-target mono">Ціль: 2 075</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">277</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 277</div>
                 <div class="nc-target mono">Ціль: 698</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">7 436</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 436</div>
                 <div class="nc-target mono">Ціль: 8 933</div>
               </div>
             
               <div class="norm-chip good">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">4 933</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 933</div>
                 <div class="nc-target mono">Ціль: 3 958</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">100%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 100%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -2032,46 +2052,46 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">426 825 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 0 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 120 год (15 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Залишилось 120 год (15 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">15 174</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 15 174</div>
                 <div class="nc-target mono">Ціль: 30 282</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">967</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 967</div>
                 <div class="nc-target mono">Ціль: 2 189</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">132</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 132</div>
                 <div class="nc-target mono">Ціль: 704</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">4 303</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 303</div>
                 <div class="nc-target mono">Ціль: 9 091</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">2 325</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 325</div>
                 <div class="nc-target mono">Ціль: 4 130</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">1%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -2118,46 +2138,46 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">517 380 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 0 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 112 год (14 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Залишилось 112 год (14 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">12 794</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 794</div>
                 <div class="nc-target mono">Ціль: 28 551</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 287</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 287</div>
                 <div class="nc-target mono">Ціль: 2 025</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">111</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 111</div>
                 <div class="nc-target mono">Ціль: 666</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">4 763</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 4 763</div>
                 <div class="nc-target mono">Ціль: 8 527</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">2 183</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 183</div>
                 <div class="nc-target mono">Ціль: 3 880</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">0%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 0%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -2204,46 +2224,46 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">План на день (ціль 2 кат.)</div>
-                  <div class="dc-val mono">305 694 ₴/день</div>
+                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
-                <div class="dc-sub">Залишилось 128 год (16 дн.)</div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ</b></div><div>Залишилось 128 год (16 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
-                <div class="nc-name">Виторг TTL</div>
-                <div class="nc-fact mono">10 153</div>
+                <div class="nc-name">Виторг TTL (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 153</div>
                 <div class="nc-target mono">Ціль: 32 600</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ACC + HOME</div>
-                <div class="nc-fact mono">1 959</div>
+                <div class="nc-name">ACC + HOME (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 959</div>
                 <div class="nc-target mono">Ціль: 2 700</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">SER (Сервіси)</div>
-                <div class="nc-fact mono">95</div>
+                <div class="nc-name">SER (Сервіси) (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 95</div>
                 <div class="nc-target mono">Ціль: 735</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">КРАЩ</div>
-                <div class="nc-fact mono">3 929</div>
+                <div class="nc-name">КРАЩ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 929</div>
                 <div class="nc-target mono">Ціль: 9 800</div>
               </div>
             
               <div class="norm-chip bad">
-                <div class="nc-name">ДПТ</div>
-                <div class="nc-fact mono">1 534</div>
+                <div class="nc-name">ДПТ (₴/год)</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 534</div>
                 <div class="nc-target mono">Ціль: 4 900</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono">100%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 100%</div>
                 <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
@@ -2327,6 +2347,10 @@
         search: '',
         catFilter: 'all',
         sortBy: 'rank',
+        tableSortKey: null,
+        tableSortDir: 'desc',
+        structSortKey: null,
+        structSortDir: 'desc',
         modalTabNo: null
       };
 
@@ -2343,8 +2367,6 @@
         btnClearData: $('btnClearData'),
         hoursDrawer: $('hoursDrawer'),
         btnCloseHours: $('btnCloseHours'),
-        defaultRemHours: $('defaultRemHours'),
-        btnApplyAllHours: $('btnApplyAllHours'),
         empHoursGrid: $('empHoursGrid'),
         searchInput: $('searchInput'),
         catFilter: $('catFilter'),
@@ -2915,10 +2937,33 @@
           return true;
         });
 
+        const tableVal = (emp, key) => {
+          if (key === 'name') return emp.name;
+          if (key === 'cat') return emp.currentCat;
+          if (key === 'hours') return emp.hoursWorked;
+          if (key === 'revTotal') return emp.revenueTTL;
+          if (key === 'kop') return emp.kopTotal;
+          if (key === 'ttl') return emp.norms.ttl.fact;
+          if (key === 'daily') return calcEmployeeMetrics(emp).norms.ttl.dailyTarget ?? -1;
+          if (key === 'acc') return emp.norms.acc.fact;
+          if (key === 'ser') return emp.norms.ser.fact;
+          if (key === 'krash') return emp.norms.krash.fact;
+          if (key === 'dpt') return emp.norms.dpt.fact;
+          if (key === 'feed') return emp.norms.feed.fact;
+          return emp.rank;
+        };
+
         list.sort((a, b) => {
           if (state.pinnedTabNo) {
             if (a.tabNo === state.pinnedTabNo && b.tabNo !== state.pinnedTabNo) return -1;
             if (b.tabNo === state.pinnedTabNo && a.tabNo !== state.pinnedTabNo) return 1;
+          }
+          if (state.tableSortKey) {
+            const va = tableVal(a, state.tableSortKey);
+            const vb = tableVal(b, state.tableSortKey);
+            const dir = state.tableSortDir === 'asc' ? 1 : -1;
+            if (typeof va === 'string') return va.localeCompare(vb, 'uk') * dir;
+            return (va - vb) * dir;
           }
           if (state.sortBy === 'rank') return a.rank - b.rank;
           if (state.sortBy === 'revHr') return b.norms.ttl.fact - a.norms.ttl.fact;
@@ -2942,16 +2987,15 @@
         els.btnClearData.classList.toggle('hidden', !hasData);
 
         if (!hasData) {
-          els.topbarTitle.textContent = 'Рейтинг та план атестації';
+          els.topbarTitle.textContent = 'Миколаїв-2 Рейтинг торгового персоналу';
           els.topbarSub.textContent = 'Завантажте файл звіту (.csv або .xlsx)';
           return;
         }
 
         const { meta, store, employees } = state.data;
-        els.topbarTitle.textContent = meta.storeName ? `${meta.storeName} — Атестація` : 'Рейтинг та план атестації';
+        els.topbarTitle.textContent = 'Миколаїв-2 Рейтинг торгового персоналу';
         els.topbarSub.textContent = [meta.period, `${employees.length} співробітників`].filter(Boolean).join(' • ');
 
-        els.defaultRemHours.value = state.defaultRemainingHours;
         renderHoursGrid(employees);
         renderActiveView();
       }
@@ -3010,20 +3054,23 @@
           const catClass = emp.potentialCat < emp.currentCat ? 'cat-up' : (emp.potentialCat > emp.currentCat ? 'cat-down' : 'cat-same');
           const isTrainee = emp.monthsOnPos <= 2 || (emp.traineePeriod && emp.traineePeriod !== '-');
 
-          const dailyCls = ttl.status;
-          const dailyVal = ttl.dailyTarget !== null ? `${fmtInt(ttl.dailyTarget)} ₴/день` : 'Години закриті';
-          const dailySub = ttl.dailyTarget !== null
-            ? `Залишилось ${fmtDec(m.hoursLeft, 0)} год (${fmtInt(m.shiftsLeft)} дн.)`
-            : `Години закриті`;
+          const weakNames = NORM_META.filter(nm => m.norms[nm.key].status !== 'good').map(nm => nm.name.replace(' (Сервіси)', '').replace('Знання ', ''));
+          const dailyCls = m.metCount === 6 ? 'good' : (m.metCount >= 4 ? 'warn' : 'bad');
+          const dailyVal = m.metCount === 6 ? 'Усі 6 з 6 норм виконано!' : `Виконано ${m.metCount} з 6 норм`;
+          const remTxt = m.hoursLeft > 0 ? `Залишилось ${fmtDec(m.hoursLeft, 0)} год (${fmtInt(m.shiftsLeft)} дн.)` : 'Години закриті';
+          const dailySub = weakNames.length
+            ? `<div>Підтягнути: <b>${weakNames.join(', ')}</b></div><div>${remTxt}</div>`
+            : `<div>${remTxt}</div>`;
 
           const miniChips = NORM_META.map(nm => {
             const nr = m.norms[nm.key];
             const factStr = nm.isMoney ? fmtInt(nr.fact) : fmtPct(nr.fact, 0);
             const normStr = nm.isMoney ? fmtInt(nr.targetNorm) : fmtPct(nr.targetNorm, 0);
+            const titleStr = nm.isMoney ? `${nm.name} (₴/год)` : nm.name;
             return `
               <div class="norm-chip ${nr.status}">
-                <div class="nc-name">${nm.name}</div>
-                <div class="nc-fact mono">${factStr}</div>
+                <div class="nc-name">${titleStr}</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> ${factStr}</div>
                 <div class="nc-target mono">Ціль: ${normStr}</div>
               </div>
             `;
@@ -3066,7 +3113,7 @@
 
               <div class="daily-callout ${dailyCls}">
                 <div>
-                  <div class="dc-lbl">План на день (ціль ${m.targetCat} кат.)</div>
+                  <div class="dc-lbl">Статус атестації (ціль ${m.targetCat} кат.)</div>
                   <div class="dc-val mono">${dailyVal}</div>
                 </div>
                 <div class="dc-sub">${dailySub}</div>
@@ -3113,19 +3160,35 @@
       }
 
       function renderAttestationTable(list) {
+        const cols = [
+          { key: 'name', label: 'Співробітник' },
+          { key: 'cat', label: 'Кат.' },
+          { key: 'hours', label: 'Табель /<br>Зал. (год)' },
+          { key: 'revTotal', label: 'Виторг<br>TTL' },
+          { key: 'kop', label: 'КОП' },
+          { key: 'ttl', label: 'Виторг/год<br>(ціль)' },
+          { key: 'acc', label: 'ACC+<br>HOME' },
+          { key: 'ser', label: 'SER' },
+          { key: 'krash', label: 'КРАЩ' },
+          { key: 'dpt', label: 'ДПТ' },
+          { key: 'feed', label: 'FEED' }
+        ];
+        const ths = cols.map(c => {
+          const ind = state.tableSortKey === c.key ? `<span class="sort-ind">${state.tableSortDir === 'asc' ? '▲' : '▼'}</span>` : '';
+          return `<th class="sortable" data-sort="${c.key}">${c.label}${ind}</th>`;
+        }).join('');
+
         const rowsHtml = list.map(emp => {
           const m = calcEmployeeMetrics(emp);
           const cls = (s) => s === 'good' ? 'cell-good' : (s === 'warn' ? 'cell-warn' : 'cell-bad');
-          const ttlDaily = m.norms.ttl.dailyTarget !== null ? fmtInt(m.norms.ttl.dailyTarget) + ' ₴' : '—';
           return `
             <tr class="clickable" data-tabno="${escHtml(emp.tabNo)}">
-              <td><span class="rank-num">${emp.rank}.</span>${escHtml(emp.name)}</td>
-              <td class="mono">${emp.currentCat} → ${emp.potentialCat}</td>
-              <td class="mono">${fmtDec(emp.hoursWorked, 1)} / ${fmtDec(m.hoursLeft, 0)}</td>
+              <td title="${escHtml(emp.name)}"><span class="rank-num">${emp.rank}.</span>${escHtml(emp.name)}</td>
+              <td class="mono">${emp.currentCat}→${emp.potentialCat}</td>
+              <td class="mono">${fmtDec(emp.hoursWorked, 0)}/${fmtDec(m.hoursLeft, 0)}</td>
               <td class="mono">${fmtInt(emp.revenueTTL)}</td>
               <td class="mono">${fmtPct(emp.kopTotal, 1)}</td>
               <td class="mono ${cls(m.norms.ttl.status)}">${fmtInt(m.norms.ttl.fact)} (${fmtInt(m.norms.ttl.targetNorm)})</td>
-              <td class="mono ${cls(m.norms.ttl.status)}">${ttlDaily}</td>
               <td class="mono ${cls(m.norms.acc.status)}">${fmtInt(m.norms.acc.fact)}</td>
               <td class="mono ${cls(m.norms.ser.status)}">${fmtInt(m.norms.ser.fact)}</td>
               <td class="mono ${cls(m.norms.krash.status)}">${fmtInt(m.norms.krash.fact)}</td>
@@ -3135,27 +3198,25 @@
           `;
         }).join('');
 
+        els.viewAttTable.classList.add('compact-table');
         els.viewAttTable.innerHTML = `
           <table>
-            <thead>
-              <tr>
-                <th>Співробітник</th>
-                <th>Кат.</th>
-                <th>Табель / Залишок (год)</th>
-                <th>Виторг TTL</th>
-                <th>КОП %</th>
-                <th>Виторг/год (ціль)</th>
-                <th>План на день</th>
-                <th>ACC+HOME/год</th>
-                <th>SER/год</th>
-                <th>КРАЩ/год</th>
-                <th>ДПТ/год</th>
-                <th>FEED</th>
-              </tr>
-            </thead>
+            <thead><tr>${ths}</tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
         `;
+        els.viewAttTable.querySelectorAll('th.sortable').forEach(th => {
+          th.addEventListener('click', () => {
+            const k = th.dataset.sort;
+            if (state.tableSortKey === k) {
+              state.tableSortDir = state.tableSortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+              state.tableSortKey = k;
+              state.tableSortDir = (k === 'name' || k === 'cat') ? 'asc' : 'desc';
+            }
+            renderActiveView();
+          });
+        });
         els.viewAttTable.querySelectorAll('tr.clickable').forEach(tr => {
           tr.addEventListener('click', () => openModal(tr.dataset.tabno));
         });
@@ -3163,13 +3224,23 @@
 
       function renderStructureTable(list) {
         const storeStruct = state.data.store.struct;
+        const sortedList = [...list];
+        if (state.structSortKey) {
+          const k = state.structSortKey;
+          const dir = state.structSortDir === 'asc' ? 1 : -1;
+          sortedList.sort((a, b) => {
+            if (k === 'name') return a.name.localeCompare(b.name, 'uk') * dir;
+            return ((a.struct[k] || 0) - (b.struct[k] || 0)) * dir;
+          });
+        }
+        const structInd = (k) => state.structSortKey === k ? `<span class="sort-ind">${state.structSortDir === 'asc' ? '▲' : '▼'}</span>` : '';
         const avgRow = `
           <tr class="store-avg-row">
             <td>Середнє по магазину</td>
             ${STRUCT_GROUPS.map(g => `<td class="mono">${fmtPct(storeStruct[g.key], 1)}</td>`).join('')}
           </tr>
         `;
-        const empRows = list.map(emp => {
+        const empRows = sortedList.map(emp => {
           const cells = STRUCT_GROUPS.map(g => {
             const val = emp.struct[g.key];
             const avg = storeStruct[g.key] || 0;
@@ -3215,8 +3286,8 @@
             <table>
               <thead>
                 <tr>
-                  <th>Співробітник (частка % від виторгу)</th>
-                  ${STRUCT_GROUPS.map(g => `<th>${g.label}</th>`).join('')}
+                  <th class="sortable" data-ssort="name">Співробітник (частка %)${structInd('name')}</th>
+                  ${STRUCT_GROUPS.map(g => `<th class="sortable" data-ssort="${g.key}">${g.label}${structInd(g.key)}</th>`).join('')}
                 </tr>
               </thead>
               <tbody>${avgRow}${empRows}</tbody>
@@ -3228,6 +3299,18 @@
         `;
         els.viewStructTable.classList.remove('table-wrap');
         els.viewStructTable.querySelectorAll('.struct-desktop-wrap').forEach(w => w.classList.add('table-wrap'));
+        els.viewStructTable.querySelectorAll('th.sortable[data-ssort]').forEach(th => {
+          th.addEventListener('click', () => {
+            const k = th.dataset.ssort;
+            if (state.structSortKey === k) {
+              state.structSortDir = state.structSortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+              state.structSortKey = k;
+              state.structSortDir = k === 'name' ? 'asc' : 'desc';
+            }
+            renderActiveView();
+          });
+        });
         els.viewStructTable.querySelectorAll('tr.clickable, .struct-mobile-card').forEach(el => {
           el.addEventListener('click', () => openModal(el.dataset.tabno));
         });
@@ -3438,17 +3521,6 @@
       els.btnCloseHours.addEventListener('click', () => els.hoursDrawer.classList.remove('open'));
       els.btnExportHtml.addEventListener('click', exportSnapshotHtml);
 
-      els.btnApplyAllHours.addEventListener('click', () => {
-        const v = Math.max(0, parseFloat(els.defaultRemHours.value) || 0);
-        state.defaultRemainingHours = v;
-        if (state.data && state.data.employees) {
-          state.data.employees.forEach(emp => { state.remainingHours[emp.tabNo] = v; });
-        }
-        saveState();
-        renderAll();
-        showToast(`Всім встановлено ${v} год`);
-      });
-
       els.btnClearData.addEventListener('click', () => {
         state.data = null;
         state.pinnedTabNo = null;
@@ -3479,7 +3551,7 @@
 
       els.searchInput.addEventListener('input', (e) => { state.search = e.target.value; renderActiveView(); });
       els.catFilter.addEventListener('change', (e) => { state.catFilter = e.target.value; renderActiveView(); });
-      els.sortSelect.addEventListener('change', (e) => { state.sortBy = e.target.value; renderActiveView(); });
+      els.sortSelect.addEventListener('change', (e) => { state.tableSortKey = null; state.sortBy = e.target.value; renderActiveView(); });
 
       els.btnCloseModal.addEventListener('click', () => els.empModalBackdrop.classList.remove('open'));
       els.empModalBackdrop.addEventListener('click', (e) => {

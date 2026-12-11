@@ -973,6 +973,13 @@
     .gh-status.ok { display: block; background: #ecfdf3; color: #166534; border: 1px solid #bbf7d0; }
     .gh-status.err { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
     @media (max-width: 560px) { .gh-form-grid { grid-template-columns: 1fr; } }
+    .dc-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+    .target-cat-select {
+      font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--ink);
+      background: rgba(255,255,255,0.92); border: 1px solid rgba(15,23,42,0.16);
+      border-radius: 7px; padding: 3px 7px; cursor: pointer;
+    }
+    .target-cat-select:focus { outline: none; border-color: var(--comfy-green); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1014,7 +1021,7 @@
       <div class="topbar-actions js-only" id="topbarActions">
         <button class="btn btn-dark" id="btnHoursPanel" type="button">⏱ Години кварталу</button>
         <button class="btn btn-dark" id="btnGhSettings" type="button" title="Налаштування GitHub">⚙ GitHub</button>
-        <button class="btn btn-primary" id="btnGhPublish" type="button" data-orig="☁ Оновити на GitHub" disabled="">⏳ Публікація...</button>
+        <button class="btn btn-primary" id="btnGhPublish" type="button" disabled="" data-orig="☁ Оновити на GitHub">⏳ Публікація...</button>
         <button class="btn btn-orange" id="btnExportHtml" type="button">⬇ Експорт HTML</button>
         <label class="btn btn-primary" for="fileInput" style="margin:0;">📂 Завантажити файл</label>
         <input id="fileInput" type="file" accept=".csv,.xlsx" class="hidden">
@@ -1069,128 +1076,128 @@
             <tbody>
             <tr>
               <td title="Батожок Іван Дмитрович">Батожок Іван Дмитрович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m1" value="32" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m2" value="168.75" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39401" data-field="m3" value="168" placeholder="0"></td>
               <td class="mono">256.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-39401">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39401">112.0 год</td>
             </tr>
           
             <tr>
               <td title="Бубенчикова Ганна Володимирівна">Бубенчикова Ганна Володимирівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m1" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m3" value="160" placeholder="0"></td>
               <td class="mono">32.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-39844">128.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39844">128.0 год</td>
             </tr>
           
             <tr>
               <td title="Ващенко Максим Геннадійович">Ващенко Максим Геннадійович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m1" value="173" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m2" value="191" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m3" value="184" placeholder="0"></td>
               <td class="mono">420.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-38985">128.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38985">128.0 год</td>
             </tr>
           
             <tr>
               <td title="Іванова Яна Володимирівна">Іванова Яна Володимирівна</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m1" value="182" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m2" value="141.75" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m3" value="184" placeholder="0"></td>
               <td class="mono">387.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-34652">120.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-34652">120.0 год</td>
             </tr>
           
             <tr>
               <td title="Карук Кірілл Сергійович">Карук Кірілл Сергійович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m1" value="121" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m2" value="174.25" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m3" value="176" placeholder="0"></td>
               <td class="mono">359.3</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-38410">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38410">112.0 год</td>
             </tr>
           
             <tr>
               <td title="Крук Діана Олександрівна">Крук Діана Олександрівна</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m1" value="167.5" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m2" value="163" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m3" value="176" placeholder="0"></td>
               <td class="mono">386.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-29187">119.8 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-29187">119.8 год</td>
             </tr>
           
             <tr>
               <td title="Крупеня Ростислав Олександрович">Крупеня Ростислав Олександрович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m1" value="176" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m2" value="150" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m3" value="176" placeholder="0"></td>
               <td class="mono">382.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-36950">120.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-36950">120.0 год</td>
             </tr>
           
             <tr>
               <td title="Кухарський Сергій Сергійович">Кухарський Сергій Сергійович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m1" value="183" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m2" value="158" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m3" value="144" placeholder="0"></td>
               <td class="mono">373.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-38397">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38397">112.0 год</td>
             </tr>
           
             <tr>
               <td title="Леонова Валерія Олегівна">Леонова Валерія Олегівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m2" value="81" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m3" value="136" placeholder="0"></td>
               <td class="mono">105.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-39712">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39712">112.0 год</td>
             </tr>
           
             <tr>
               <td title="Пушкаревський Іван Анатолійович">Пушкаревський Іван Анатолійович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m1" value="112" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m2" value="172.75" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m3" value="168" placeholder="0"></td>
               <td class="mono">332.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-37874">120.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-37874">120.0 год</td>
             </tr>
           
             <tr>
               <td title="Смолякова Альона Євгеніївна">Смолякова Альона Євгеніївна</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m1" value="161" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m2" value="183" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m3" value="176" placeholder="0"></td>
               <td class="mono">400.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-31797">120.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-31797">120.0 год</td>
             </tr>
           
             <tr>
               <td title="Харитонюк Альона Володимирівна">Харитонюк Альона Володимирівна</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m1" value="141" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m2" value="166" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m3" value="168" placeholder="0"></td>
               <td class="mono">363.0</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-32237">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-32237">112.0 год</td>
             </tr>
           
             <tr>
               <td title="Харитонюк Максим Олегович">Харитонюк Максим Олегович</td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m1" value="56" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m2" value="172.75" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m3" value="168" placeholder="0"></td>
               <td class="mono">276.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-32238">120.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-32238">120.0 год</td>
             </tr>
           
             <tr>
               <td title="Чередниченко Євгеній Олександрович">Чередниченко Євгеній Олександрович</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m1" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m3" value="" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m2" value="127.25" placeholder="0"></td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m3" value="176" placeholder="0"></td>
               <td class="mono">191.3</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-39627">112.0 год</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39627">112.0 год</td>
             </tr>
           </tbody>
           </table>
@@ -1246,7 +1253,14 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="32238" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
                 <div class="dc-sub"><div>Залишилось 120 год (15 дн.)</div></div>
@@ -1332,7 +1346,14 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="32237" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
                 <div class="dc-sub"><div>Залишилось 112 год (14 дн.)</div></div>
@@ -1418,7 +1439,14 @@
 
               <div class="daily-callout warn">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="29187" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 5 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>FEED</b></div><div>Залишилось 120 год (15 дн.)</div></div>
@@ -1504,7 +1532,14 @@
 
               <div class="daily-callout good">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="38985" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
                 <div class="dc-sub"><div>Залишилось 128 год (16 дн.)</div></div>
@@ -1590,7 +1625,14 @@
 
               <div class="daily-callout warn">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="36950" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 4 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>SER, КРАЩ</b></div><div>Залишилось 120 год (15 дн.)</div></div>
@@ -1676,7 +1718,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="38397" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ, ДПТ</b></div><div>Залишилось 112 год (14 дн.)</div></div>
@@ -1762,7 +1811,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 1 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="34652" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, FEED</b></div><div>Залишилось 120 год (15 дн.)</div></div>
@@ -1848,7 +1904,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="31797" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 120 год (15 дн.)</div></div>
@@ -1934,7 +1997,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="38410" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 3 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, ДПТ</b></div><div>Залишилось 112 год (14 дн.)</div></div>
@@ -2020,7 +2090,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="37874" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, ДПТ, FEED</b></div><div>Залишилось 120 год (15 дн.)</div></div>
@@ -2106,7 +2183,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="39712" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 112 год (14 дн.)</div></div>
@@ -2192,7 +2276,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="39627" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 0 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Залишилось 112 год (14 дн.)</div></div>
@@ -2278,7 +2369,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="39401" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 0 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Залишилось 112 год (14 дн.)</div></div>
@@ -2364,7 +2462,14 @@
 
               <div class="daily-callout bad">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль 2 кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="39844" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (2 кат.)</option>
+                      <option value="1">Ціль: 1 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
                 <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ</b></div><div>Залишилось 128 год (16 дн.)</div></div>
@@ -2483,6 +2588,7 @@
       let state = {
         data: null,
         quarterHoursByEmp: {},
+        targetCatOverrides: {},
         pinnedTabNo: null,
         activeTab: 'attestation',
         viewMode: 'cards',
@@ -2553,6 +2659,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             data: state.data,
             quarterHoursByEmp: state.quarterHoursByEmp,
+            targetCatOverrides: state.targetCatOverrides,
             pinnedTabNo: state.pinnedTabNo
           }));
         } catch (e) {}
@@ -2575,6 +2682,9 @@
             }
             if (!Object.keys(state.quarterHoursByEmp).length && parsed.quarterHoursByEmp && typeof parsed.quarterHoursByEmp === 'object') {
               state.quarterHoursByEmp = parsed.quarterHoursByEmp;
+            }
+            if (parsed.targetCatOverrides && typeof parsed.targetCatOverrides === 'object') {
+              state.targetCatOverrides = parsed.targetCatOverrides;
             }
             state.pinnedTabNo = parsed.pinnedTabNo || null;
           }
@@ -3021,10 +3131,12 @@
         const moneyKeys = ['ttl', 'acc', 'ser', 'krash', 'dpt'];
         const met2Count = moneyKeys.filter(k => emp.norms[k].fact >= emp.norms[k].norm2).length;
         const feedIsCat3 = emp.norms.feed.fact < emp.norms.feed.norm2;
-        let targetCat = 1;
+        let autoTargetCat = 1;
         if (emp.currentCat === 3) {
-          targetCat = (emp.potentialCat <= 2 || (feedIsCat3 && met2Count >= 3)) ? 1 : 2;
+          autoTargetCat = (emp.potentialCat <= 2 || (feedIsCat3 && met2Count >= 3)) ? 1 : 2;
         }
+        const catOverride = state.targetCatOverrides && state.targetCatOverrides[emp.tabNo];
+        const targetCat = (catOverride === 1 || catOverride === 2) ? catOverride : autoTargetCat;
         const hoursLeft = getEmployeeRemainingHours(emp);
         const shiftsLeft = hoursLeft / 8;
 
@@ -3065,7 +3177,7 @@
           };
         });
 
-        return { targetCat, hoursLeft, shiftsLeft, metCount, norms: normResults };
+        return { targetCat, autoTargetCat, hoursLeft, shiftsLeft, metCount, norms: normResults };
       }
 
       async function handleFile(file) {
@@ -3302,7 +3414,14 @@
 
               <div class="daily-callout ${dailyCls}">
                 <div>
-                  <div class="dc-lbl">Статус атестації (ціль ${m.targetCat} кат.)</div>
+                  <div class="dc-head-row">
+                    <div class="dc-lbl">Статус атестації</div>
+                    <select class="target-cat-select" data-target-tabno="${escHtml(emp.tabNo)}" title="Вибрати цільову категорію">
+                      <option value="auto" ${!(state.targetCatOverrides && state.targetCatOverrides[emp.tabNo]) ? 'selected' : ''}>Авто (${m.autoTargetCat} кат.)</option>
+                      <option value="1" ${(state.targetCatOverrides && state.targetCatOverrides[emp.tabNo] === 1) ? 'selected' : ''}>Ціль: 1 кат.</option>
+                      <option value="2" ${(state.targetCatOverrides && state.targetCatOverrides[emp.tabNo] === 2) ? 'selected' : ''}>Ціль: 2 кат.</option>
+                    </select>
+                  </div>
                   <div class="dc-val mono">${dailyVal}</div>
                 </div>
                 <div class="dc-sub">${dailySub}</div>
@@ -3344,6 +3463,18 @@
             state.pinnedTabNo = state.pinnedTabNo === t ? null : t;
             saveState();
             renderAll();
+          });
+        });
+        els.viewAttCards.querySelectorAll('.target-cat-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            e.stopPropagation();
+            const t = sel.dataset.targetTabno;
+            const val = sel.value;
+            if (!state.targetCatOverrides) state.targetCatOverrides = {};
+            if (val === '1' || val === '2') state.targetCatOverrides[t] = Number(val);
+            else delete state.targetCatOverrides[t];
+            saveState();
+            renderActiveView();
           });
         });
       }

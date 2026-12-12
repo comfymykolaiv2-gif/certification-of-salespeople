@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-11T22:05:08.311Z",
+  "updatedAt": "2026-12-12T06:56:09.790Z",
   "data": {
     "meta": {
-      "title": "Рейтинг торгового персоналу на 11.12.2026 23:48",
+      "title": "Рейтинг торгового персоналу на 12.12.2026 08:53",
       "period": "Період продажів: 01.10.2026 - 11.12.2026",
       "storeName": "Магазин",
       "storeCategory": "А"
     },
     "store": {
-      "hours": 6155.75,
+      "hours": 6149.5,
       "revenueTTL": 143242711.61,
       "kopTotal": 45.76,
       "kopRetail": 36.46,
-      "revPerHr": 27129,
+      "revPerHr": 27165,
       "struct": {
         "telInn": 15.2042,
         "ref": 0.9439,
@@ -39,8 +39,8 @@
         "hireDate": "18.06.2020",
         "hoursWorked": 276.75,
         "revenueTTL": 12891338,
-        "kopTotal": 53.849999999999994,
-        "kopRetail": 31.3075107937391,
+        "kopTotal": 53.779999999999994,
+        "kopRetail": 31.2664310420037,
         "pickupSum": 3298138,
         "pickupPct": 25.58414029637575,
         "pickupPcs": 659,
@@ -112,10 +112,10 @@
         "monthsOnPos": 42,
         "traineePeriod": "-",
         "hireDate": "25.05.2023",
-        "hoursWorked": 386.75,
+        "hoursWorked": 387,
         "revenueTTL": 16144825.5,
-        "kopTotal": 48.28,
-        "kopRetail": 29.972380432699502,
+        "kopTotal": 48.19,
+        "kopRetail": 29.913715958012897,
         "pickupSum": 4938850.5,
         "pickupPct": 30.590919053290477,
         "pickupPcs": 751,
@@ -124,23 +124,23 @@
           "ttl": {
             "norm1": 33726,
             "norm2": 24822,
-            "fact": 41745,
-            "dev1": 3101348.25,
-            "dev2": 6544970.25
+            "fact": 41718,
+            "dev1": 3092904,
+            "dev2": 6538752
           },
           "acc": {
             "norm1": 2425,
             "norm2": 1749,
-            "fact": 2435,
-            "dev1": 3867.5,
-            "dev2": 265310.5
+            "fact": 2434,
+            "dev1": 3483,
+            "dev2": 265095
           },
           "ser": {
             "norm1": 903,
             "norm2": 578,
             "fact": 958,
-            "dev1": 21271.25,
-            "dev2": 146965
+            "dev1": 21285,
+            "dev2": 147060
           },
           "feed": {
             "norm1": 90,
@@ -152,16 +152,16 @@
           "krash": {
             "norm1": 10026,
             "norm2": 7299,
-            "fact": 12769,
-            "dev1": 1060855.25,
-            "dev2": 2115522.5
+            "fact": 12761,
+            "dev1": 1058445,
+            "dev2": 2113794
           },
           "dpt": {
             "norm1": 4778,
             "norm2": 3454,
-            "fact": 6540,
-            "dev1": 681453.5,
-            "dev2": 1193510.5
+            "fact": 6536,
+            "dev1": 680346,
+            "dev2": 1192734
           }
         },
         "struct": {
@@ -187,35 +187,35 @@
         "monthsOnPos": 31,
         "traineePeriod": "-",
         "hireDate": "01.05.2024",
-        "hoursWorked": 363,
+        "hoursWorked": 355,
         "revenueTTL": 14552688.18,
-        "kopTotal": 54,
-        "kopRetail": 33.3734515385585,
+        "kopTotal": 55.15,
+        "kopRetail": 34.0807519408389,
         "pickupSum": 5133227,
         "pickupPct": 35.27339372978992,
         "pickupPcs": 821,
         "rank": 2,
         "norms": {
           "ttl": {
-            "norm1": 34337,
-            "norm2": 25273,
-            "fact": 40090,
-            "dev1": 2088339,
-            "dev2": 5378571
+            "norm1": 34111,
+            "norm2": 25106,
+            "fact": 40993,
+            "dev1": 2443110,
+            "dev2": 5639885
           },
           "acc": {
-            "norm1": 2472,
-            "norm2": 1783,
-            "fact": 3329,
-            "dev1": 311091,
-            "dev2": 561198
+            "norm1": 2445,
+            "norm2": 1762,
+            "fact": 3404,
+            "dev1": 340445,
+            "dev2": 582910
           },
           "ser": {
-            "norm1": 919,
-            "norm2": 589,
-            "fact": 1384,
-            "dev1": 168795,
-            "dev2": 288585
+            "norm1": 914,
+            "norm2": 586,
+            "fact": 1415,
+            "dev1": 177855,
+            "dev2": 294295
           },
           "feed": {
             "norm1": 90,
@@ -225,18 +225,18 @@
             "dev2": 0
           },
           "krash": {
-            "norm1": 10218,
-            "norm2": 7448,
-            "fact": 11543,
-            "dev1": 480975,
-            "dev2": 1486485
+            "norm1": 10148,
+            "norm2": 7394,
+            "fact": 11803,
+            "dev1": 587525,
+            "dev2": 1565195
           },
           "dpt": {
-            "norm1": 4840,
-            "norm2": 3506,
-            "fact": 7058,
-            "dev1": 805134,
-            "dev2": 1289376
+            "norm1": 4799,
+            "norm2": 3474,
+            "fact": 7217,
+            "dev1": 858390,
+            "dev2": 1328765
           }
         },
         "struct": {
@@ -264,8 +264,8 @@
         "hireDate": "24.09.2026",
         "hoursWorked": 420,
         "revenueTTL": 15303002,
-        "kopTotal": 54.71,
-        "kopRetail": 35.694567782945,
+        "kopTotal": 54.64,
+        "kopRetail": 35.6477316102296,
         "pickupSum": 4832472,
         "pickupPct": 31.578588305745498,
         "pickupPcs": 872,
@@ -339,8 +339,8 @@
         "hireDate": "02.02.2026",
         "hoursWorked": 382,
         "revenueTTL": 13094348,
-        "kopTotal": 45.62,
-        "kopRetail": 30.920418209073304,
+        "kopTotal": 45.56,
+        "kopRetail": 30.879846375945103,
         "pickupSum": 3900844,
         "pickupPct": 29.790288145694614,
         "pickupPcs": 615,
@@ -414,8 +414,8 @@
         "hireDate": "13.07.2026",
         "hoursWorked": 373,
         "revenueTTL": 10944438,
-        "kopTotal": 43.3,
-        "kopRetail": 28.4195593752961,
+        "kopTotal": 43.24,
+        "kopRetail": 28.38226901225,
         "pickupSum": 4066762,
         "pickupPct": 37.158253352067966,
         "pickupPcs": 593,
@@ -489,8 +489,8 @@
         "hireDate": "17.04.2025",
         "hoursWorked": 387.75,
         "revenueTTL": 10441651.93,
-        "kopTotal": 42.059999999999995,
-        "kopRetail": 30.7638243445787,
+        "kopTotal": 42.01,
+        "kopRetail": 30.723457984096296,
         "pickupSum": 2655715,
         "pickupPct": 25.43385872085855,
         "pickupPcs": 481,
@@ -564,8 +564,8 @@
         "hireDate": "13.02.2024",
         "hoursWorked": 400,
         "revenueTTL": 9534218,
-        "kopTotal": 39.879999999999995,
-        "kopRetail": 26.917446949781798,
+        "kopTotal": 39.83,
+        "kopRetail": 26.8821275644326,
         "pickupSum": 2631753,
         "pickupPct": 27.603239195915176,
         "pickupPcs": 556,
@@ -639,8 +639,8 @@
         "hireDate": "25.05.2026",
         "hoursWorked": 332.75,
         "revenueTTL": 7924350,
-        "kopTotal": 28.7,
-        "kopRetail": 22.6846503524121,
+        "kopTotal": 28.660000000000004,
+        "kopRetail": 22.6548849772335,
         "pickupSum": 1568976,
         "pickupPct": 19.799428344280603,
         "pickupPcs": 226,
@@ -714,8 +714,8 @@
         "hireDate": "15.07.2026",
         "hoursWorked": 359.25,
         "revenueTTL": 8540152,
-        "kopTotal": 34.75,
-        "kopRetail": 24.950649545127803,
+        "kopTotal": 34.71,
+        "kopRetail": 24.9179108679553,
         "pickupSum": 2415847,
         "pickupPct": 28.288103068891512,
         "pickupPcs": 382,
@@ -789,8 +789,8 @@
         "hireDate": "18.11.2026",
         "hoursWorked": 105,
         "revenueTTL": 1645209,
-        "kopTotal": 26.06,
-        "kopRetail": 24.5471299070505,
+        "kopTotal": 26.02,
+        "kopRetail": 24.5149207030342,
         "pickupSum": 29362,
         "pickupPct": 1.7846972633872047,
         "pickupPcs": 13,
@@ -864,8 +864,8 @@
         "hireDate": "11.11.2026",
         "hoursWorked": 191.25,
         "revenueTTL": 2905096,
-        "kopTotal": 25.28,
-        "kopRetail": 18.6595491914308,
+        "kopTotal": 25.25,
+        "kopRetail": 18.635065301500102,
         "pickupSum": 646445,
         "pickupPct": 22.252104577611203,
         "pickupPcs": 125,
@@ -939,8 +939,8 @@
         "hireDate": "28.10.2026",
         "hoursWorked": 256.75,
         "revenueTTL": 3282903,
-        "kopTotal": 27.83,
-        "kopRetail": 22.4620980835486,
+        "kopTotal": 27.79,
+        "kopRetail": 22.4326247274965,
         "pickupSum": 674062,
         "pickupPct": 20.53249821880208,
         "pickupPcs": 130,
@@ -1014,8 +1014,8 @@
         "hireDate": "05.12.2026",
         "hoursWorked": 32,
         "revenueTTL": 324901,
-        "kopTotal": 25.319999999999997,
-        "kopRetail": 24.903561278387,
+        "kopTotal": 25.28,
+        "kopRetail": 24.8708843874842,
         "pickupSum": 3529,
         "pickupPct": 1.086177020076885,
         "pickupPcs": 1,

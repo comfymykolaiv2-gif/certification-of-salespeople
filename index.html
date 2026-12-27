@@ -923,6 +923,7 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     /* Pull-to-refresh indicator */
+    body:not(.snapshot-mode) #btnRefreshApp { display:none; }
     .ptr-bar {
       height: 0;
       overflow: hidden;
@@ -1039,7 +1040,7 @@
       </p>
       <div id="dropZone" class="upload-drop">
         <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Натисніть або перетягніть файл сюди</div>
-        <div style="color:var(--muted); font-size:13px;">Дані обробляються локально у вашому браузері</div>
+        <div style="color:var(--muted); font-size:13px;">Дані з файлу зберігаються самі, сам файл нікуди не надсилається</div>
         <div class="format-pills">
           <span class="pill">📄 .CSV (SSRS експорт)</span>
           <span class="pill">📗 .XLSX (Excel експорт)</span>
@@ -1058,6 +1059,7 @@
             <button class="btn btn-outline btn-sm" id="btnExportHours" type="button" title="Зберегти години у файл JSON">⬇ Експорт годин</button>
             <button class="btn btn-outline btn-sm" id="btnImportHours" type="button" title="Завантажити години з файлу JSON">⬆ Імпорт годин</button>
             <input id="hoursFileInput" type="file" accept=".json,application/json" class="hidden">
+            <button class="btn btn-outline btn-sm" id="btnNewQuarter" type="button" title="Очистити години всіх трьох місяців">Новий квартал</button>
             <button class="btn btn-outline btn-sm" id="btnCloseHours" type="button">Згорнути</button>
           </div>
         </div>
@@ -4129,7 +4131,7 @@
       function exportHoursJson() {
         const employees = (state.data && Array.isArray(state.data.employees)) ? state.data.employees : [];
         const items = employees.map(e => {
-          const h = getEmpQuarterHours(e.tabNo);
+          const h = getEmpQuarterHours(e);
           return { tabNo: e.tabNo, name: e.name, m1: h.m1, m2: h.m2, m3: h.m3 };
         });
         const payload = {
@@ -4198,6 +4200,14 @@
 
       els.btnHoursPanel.addEventListener('click', () => els.hoursDrawer.classList.toggle('open'));
       els.btnCloseHours.addEventListener('click', () => els.hoursDrawer.classList.remove('open'));
+      if ($('btnNewQuarter')) $('btnNewQuarter').addEventListener('click', () => {
+        if (!Object.keys(state.quarterHoursByEmp).length) { showToast('Години ще не внесено'); return; }
+        if (!confirm('Почати новий квартал? Години всіх трьох місяців буде очищено. Звіт і цільові категорії залишаться.')) return;
+        state.quarterHoursByEmp = {};
+        saveState();
+        renderAll();
+        showToast('Години очищено, внесіть новий квартал');
+      });
       if (els.btnExportHours) els.btnExportHours.addEventListener('click', exportHoursJson);
       if (els.btnImportHours && els.hoursFileInput) {
         els.btnImportHours.addEventListener('click', () => els.hoursFileInput.click());
@@ -4218,7 +4228,7 @@
         els.btnSaveGhSettings.addEventListener('click', () => {
           const cfg = readGhForm();
           saveGhConfig(cfg);
-          setGhStatus('Налаштування збережено локально в браузері', 'ok');
+          setGhStatus('Налаштування збережено', 'ok');
           showToast('Налаштування GitHub збережено');
         });
       }
@@ -4331,7 +4341,7 @@
       let ptrPulling = false;
       let ptrDist = 0;
       document.addEventListener('touchstart', (e) => {
-        if (window.scrollY <= 0 && e.touches.length === 1) {
+        if (document.body.classList.contains('snapshot-mode') && window.scrollY <= 0 && e.touches.length === 1) {
           ptrStartY = e.touches[0].clientY;
           ptrPulling = true;
           ptrDist = 0;
@@ -4369,4 +4379,5 @@
     })();
   </script>
 
+<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="eab1d23a-560e-4f1c-af7d-d14071f41b80" data-app-host="app.netlify.com" data-account-tier="free"></script>
 </body></html>

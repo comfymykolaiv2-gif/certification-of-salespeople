@@ -987,6 +987,61 @@
     .target-cat-select:focus { outline: none; border-color: var(--comfy-green); }
     .hidden { display: none !important; }
   </style>
+<script id="fields">(function(FIELDS,LIVE,status){
+ let field=null,before='',undoing=false;
+ const ours=t=>t instanceof Element&&t.matches(FIELDS)&&!t.readOnly&&!t.disabled,bad=t=>t.type==='number'&&t.validity.badInput;
+ const path=t=>t.id?'#'+CSS.escape(t.id):'.'+t.classList[0]+Object.entries(t.dataset).map(([k,v])=>`[data-${k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}="${CSS.escape(v)}"]`).join('');
+ const marks=new Map();let timer=0;
+ function sign(p,c){for(const e of document.querySelectorAll(p)){e.classList.toggle('field-ok',c==='ok');e.classList.toggle('field-err',c==='err')}}
+ function look(){
+  timer=0;for(const [p,m] of marks){const s=m.read();if(s==='ok'){sign(p,'ok');marks.delete(p);setTimeout(()=>{if(!marks.has(p))sign(p,'')},1600)}else if(s==='none'){sign(p,'');marks.delete(p)}else sign(p,s==='err'?'err':'')}
+  if(marks.size)timer=setTimeout(look,250);
+ }
+ function changed(t){if(!status)return;marks.set(path(t),{read:status()});if(!timer)timer=setTimeout(look,120)}
+ function undo(t){undoing=true;try{t.value=before;if(LIVE){const e=new Event('input',{bubbles:true});e.undo=true;t.dispatchEvent(e)}}finally{undoing=false}}
+ addEventListener('focusin',e=>{if(ours(e.target)){field=e.target;before=field.value}},true);
+ addEventListener('input',e=>{if(!undoing&&ours(e.target)&&bad(e.target))e.stopImmediatePropagation()},true); // «-» чи «e» замість числа не стирає старе
+ addEventListener('change',e=>{const t=e.target;if(t!==field||!ours(t))return;if(bad(t)||t.matches('.sim-input')&&t.value===''){e.stopImmediatePropagation();undo(t)}},true);
+ addEventListener('focusout',e=>{const t=e.target;if(t!==field)return;if(bad(t))undo(t);field=null;if(t.value!==before)changed(t)},true);
+ addEventListener('keydown',e=>{
+  const t=e.target;if(!ours(t)||t!==field||e.isComposing)return;
+  if(e.key==='Enter'){e.preventDefault();e.stopPropagation();t.blur()}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(bad(t)||t.value!==before)undo(t);const stop=x=>x.stopImmediatePropagation();addEventListener('change',stop,true);try{t.blur()}finally{removeEventListener('change',stop,true)}}
+  else if((e.key==='ArrowUp'||e.key==='ArrowDown')&&t.type==='number')e.preventDefault();
+ },true);
+ addEventListener('wheel',e=>{ // число не міняється, а сторінка гортається як завжди
+  const t=e.target;if(!ours(t)||t.type!=='number'||t!==document.activeElement||e.ctrlKey)return;e.preventDefault();
+  const k=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;let n=t.parentElement;while(n&&!(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)))n=n.parentElement;
+  (n||document.scrollingElement||document.documentElement).scrollTop+=e.deltaY*k;
+ },{capture:true,passive:false});
+})(".emp-q-input",true,()=>()=>{const r=window.__REMOTE;try{return r?({ok:'ok',newer:'ok',busy:'busy'}[r.state()]||'err'):parent.__SITE.state()}catch{return 'none'}});</script>
+<style id="fieldsLook">.field-ok{box-shadow:0 0 0 2px #2b9348!important;background:#e7f7ea!important}.field-err{box-shadow:0 0 0 2px #d62828!important;background:#fdeaea!important}</style>
+<style id="phone">
+@media screen and (max-width:700px) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}}
+@media screen and (max-width:700px){
+.topbar{position:static;border-bottom-width:2px}.topbar-inner{padding:5px 7px 6px;gap:4px}.brand{gap:6px}.brand-logo-compact{width:24px;height:24px;border-radius:6px}.brand-logo-compact svg{width:16px;height:16px}.brand-title{font-size:12.5px;line-height:1.15}.brand-sub{font-size:9.5px;line-height:1.25;margin:0}
+.topbar-actions{display:flex;flex-wrap:nowrap;gap:3px}.topbar-actions .btn{flex:1 1 auto;min-width:0;height:32px;min-height:0;padding:0 4px;gap:3px;font-size:9.5px;white-space:normal;line-height:1.1;text-align:center;justify-content:center;border-radius:6px}
+.container{padding:5px}
+.controls-bar{position:relative;display:block;padding:4px;margin-bottom:5px;border-radius:8px}.tabs{display:flex;padding:2px;gap:2px;border-radius:7px}.controls-bar>.tabs{margin-bottom:4px}.controls-bar:has(#viewModeTabs:not(.hidden))>.tabs{margin-right:41%}.tab-btn{flex:1;justify-content:center;height:27px;min-height:0;padding:0 6px;font-size:11px;text-align:center;line-height:1.1;border-radius:5px}
+.filters-group{display:flex;flex-wrap:nowrap;gap:4px;width:100%}#viewModeTabs{position:absolute;top:4px;right:4px;width:39%}.search-input{flex:1 1 60px;min-width:0;max-width:none;height:32px;min-height:0;padding:0 7px;border-radius:6px}.select-input{flex:1 1 90px;min-width:0;height:32px;min-height:0;padding:0 4px;border-radius:6px}#sortSelect{flex-basis:120px}
+.cards-grid{gap:5px}.emp-card{padding:5px 7px;gap:3px;border-radius:9px}.emp-head{align-items:center;gap:6px}.emp-head>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-width:0}.emp-name{font-size:12px;line-height:1.2}.emp-meta{font-size:9.5px;margin:0;gap:3px}.cat-badge{padding:1px 7px;font-size:10px}
+.emp-stats{grid-template-columns:repeat(4,auto);gap:0 6px;padding:2px 7px;border-radius:6px}.stat-item{gap:0}.stat-item,.stat-item:nth-child(odd){border-right:1px solid #e2e8f0;padding-right:5px}.stat-item:last-child{border-right:0;padding-right:0}.stat-item .s-lbl{font-size:9px;line-height:1.25}.stat-item .s-val{font-size:11px;line-height:1.25;letter-spacing:-.4px}
+.daily-callout{display:block;padding:3px 7px;border-radius:6px}.daily-callout>div:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:0 7px}.dc-head-row{gap:5px;margin:0;flex-wrap:nowrap}.daily-callout .dc-lbl{font-size:9.5px;line-height:1.2}.daily-callout .dc-val{font-size:12px;letter-spacing:-.4px}.daily-callout .dc-sub{font-size:9.5px;line-height:1.25}.daily-callout .dc-sub>div{display:inline;margin-right:5px}.target-cat-select{height:24px;min-height:0;padding:0 4px;border-radius:5px}
+.norms-mini-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.norm-chip{padding:2px 5px;border-radius:6px}.norm-chip .nc-name{font-size:9px;line-height:1.2;letter-spacing:-.1px}.norm-chip .nc-fact{font-size:11px;line-height:1.25;letter-spacing:-.4px}.norm-chip .nc-fact span[style]{font-size:9px!important}.norm-chip .nc-target{font-size:9.5px;line-height:1.2;letter-spacing:-.3px}
+details.card-details{padding-top:2px}details.card-details summary{min-height:24px;font-size:10.5px;padding:0}.details-inner{margin-top:3px;gap:4px}.mini-daily-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.mini-daily-row{padding:2px 6px;font-size:9.5px;line-height:1.25;border-radius:5px}.mini-struct-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.mini-struct-item{padding:2px 6px;font-size:9.5px;line-height:1.25;border-radius:5px}.card-footer{padding-top:3px;gap:4px}.card-footer .btn{flex:1;height:28px;min-height:0;padding:0 8px;font-size:10.5px}
+.table-wrap{width:100%;border-radius:7px}.table-wrap table{width:1px;min-width:100%;border-collapse:separate;border-spacing:0}.table-wrap .mono{font-family:inherit;font-variant-numeric:tabular-nums}
+.table-wrap thead th,.compact-table thead th{white-space:normal;padding:3px 2px;font-size:9px;line-height:1.12;letter-spacing:-.15px;word-break:normal;overflow-wrap:normal;hyphens:none}.table-wrap tbody td,.compact-table tbody td{height:27px;padding:1px 2px;font-size:10.5px;letter-spacing:-.25px;line-height:1.15}
+#viewAttestationTable td:nth-child(6){white-space:normal;min-width:41px}
+.table-wrap thead th:first-child,.table-wrap tbody td:first-child,.compact-table thead th:first-child,.compact-table tbody td:first-child{position:sticky;left:0;width:88px;min-width:88px;max-width:none;white-space:normal;overflow:visible;font-size:9.5px;line-height:1.15;letter-spacing:0;padding:1px 1px 1px 4px;border-right-width:1px}.table-wrap thead th:first-child{z-index:4;text-align:left}.table-wrap .rank-num{display:inline;min-width:0;margin-right:3px;font-size:9px}
+.struct-desktop-wrap{display:block}.struct-mobile-wrap{display:none}#viewStructureTable .table-wrap :is(thead th,tbody td):first-child{width:76px;min-width:76px}#viewStructureTable thead th{padding:3px 0;font-size:8.5px;letter-spacing:-.3px}#viewStructureTable tbody td{font-size:9.5px;letter-spacing:-.4px;padding:1px 0}
+.drawer{min-width:0;padding:6px}.drawer-head{flex-direction:column;align-items:stretch;gap:4px}.drawer-title{font-size:12px;line-height:1.2}.drawer-head div[style*="12px"]{font-size:9.5px!important;line-height:1.3}.drawer-head .btn{flex:1 1 20%;height:28px;min-height:0;padding:0 5px;font-size:10px}.hours-table-wrap{margin-top:4px;border-radius:7px}
+.hours-table{width:1px;min-width:100%;border-collapse:separate;border-spacing:0}.hours-table th{white-space:normal;padding:3px 2px;font-size:9px;line-height:1.12}.hours-table td{padding:2px;font-size:10.5px}.hours-table input{width:58px;height:28px;min-height:0;padding:0 4px}
+.hours-table th:first-child,.hours-table td:first-child{position:sticky;left:0;z-index:2;background:#fff!important;width:84px;min-width:84px;max-width:none;white-space:normal;font-size:10px;line-height:1.15;padding:1px 3px 1px 6px}.hours-table th:first-child{background:#f1f5f9!important}
+.modal-backdrop{padding:5px}.modal{border-radius:10px}.modal-head{padding:6px 9px;gap:6px;border-bottom-width:2px}.modal-body{padding:6px 7px;gap:6px}.modal .btn-sm,.modal-head .btn-sm{height:30px;min-height:0;padding:0 8px;font-size:10.5px}
+.att-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.att-item{padding:4px 6px;border-radius:7px}.att-top{gap:3px;margin:0;flex-wrap:wrap}.att-name{font-size:10.5px;line-height:1.2}.att-status{padding:0 5px;font-size:9px}.att-metrics{grid-template-columns:minmax(0,1fr);gap:0;font-size:9.5px;line-height:1.35}.att-daily{margin-top:2px;padding:2px 5px;font-size:9.5px;line-height:1.3;border-radius:5px}.struct-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.struct-row{padding:3px 6px;border-radius:6px}.struct-head{font-size:9.5px;margin:0 0 2px}.struct-bar-bg{height:4px}
+.gh-form-grid .btn{min-height:36px}
+}
+</style>
 </head>
 <body class="snapshot-mode">
   <span id="tab-att" class="t-anchor"></span>
@@ -1019,14 +1074,14 @@
         </div>
         <div class="brand-text">
           <div class="brand-title oswald" id="topbarTitle">Миколаїв-2 Рейтинг торгового персоналу</div>
-          <div class="brand-sub" id="topbarSub">Період продажів: 01.10.2026 - 30.12.2026 • 14 співробітників</div>
+          <div class="brand-sub" id="topbarSub">Період продажів: 01.10.2026 - 31.12.2026 • 14 співробітників</div>
         </div>
         <button class="btn-refresh" id="btnRefreshApp" type="button" title="Оновити дані">↻</button>
       </div>
       <div class="topbar-actions js-only" id="topbarActions">
         <button class="btn btn-dark" id="btnHoursPanel" type="button">⏱ Години кварталу</button>
         <button class="btn btn-dark" id="btnGhSettings" type="button" title="Налаштування GitHub">⚙ GitHub</button>
-        <button class="btn btn-primary" id="btnGhPublish" type="button" data-orig="☁ Оновити на GitHub" disabled="">⏳ Публікація...</button>
+        <button class="btn btn-primary" id="btnGhPublish" type="button" disabled="" data-orig="☁ Оновити на GitHub">⏳ Публікація...</button>
         <button class="btn btn-orange" id="btnExportHtml" type="button">⬇ Експорт HTML</button>
         <label class="btn btn-primary" for="fileInput" style="margin:0;">📂 Завантажити файл</label>
         <input id="fileInput" type="file" accept=".csv,.xlsx" class="hidden">
@@ -1084,9 +1139,9 @@
               <td title="Бубенчикова Ганна Володимирівна">Бубенчикова Ганна Володимирівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m1" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m2" value="" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m3" value="160" placeholder="0"></td>
-              <td class="mono">152.3</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-39844">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39844" data-field="m3" value="160.25" placeholder="0"></td>
+              <td class="mono">160.0</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39844">0.3 год</td>
             </tr>
           
             <tr>
@@ -1094,17 +1149,17 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m1" value="173" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m2" value="191" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38985" data-field="m3" value="184" placeholder="0"></td>
-              <td class="mono">540.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38985">8.0 год</td>
+              <td class="mono">548.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-38985">0.0 год</td>
             </tr>
           
             <tr>
               <td title="Іванова Яна Володимирівна">Іванова Яна Володимирівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m1" value="182" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m2" value="141.75" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m3" value="176" placeholder="0"></td>
-              <td class="mono">490.8</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-34652">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="34652" data-field="m3" value="175" placeholder="0"></td>
+              <td class="mono">498.8</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-34652">0.0 год</td>
             </tr>
           
             <tr>
@@ -1112,17 +1167,17 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m1" value="121" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m2" value="174.25" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38410" data-field="m3" value="176" placeholder="0"></td>
-              <td class="mono">463.3</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38410">8.0 год</td>
+              <td class="mono">471.3</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-38410">0.0 год</td>
             </tr>
           
             <tr>
               <td title="Крук Діана Олександрівна">Крук Діана Олександрівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m1" value="167.5" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m2" value="163" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m3" value="168" placeholder="0"></td>
-              <td class="mono">489.8</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-29187">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="29187" data-field="m3" value="167.25" placeholder="0"></td>
+              <td class="mono">497.8</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-29187">0.0 год</td>
             </tr>
           
             <tr>
@@ -1130,8 +1185,8 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m1" value="176" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m2" value="150" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="36950" data-field="m3" value="176" placeholder="0"></td>
-              <td class="mono">494.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-36950">8.0 год</td>
+              <td class="mono">502.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-36950">0.0 год</td>
             </tr>
           
             <tr>
@@ -1139,8 +1194,8 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m1" value="183" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m2" value="158" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="38397" data-field="m3" value="144" placeholder="0"></td>
-              <td class="mono">477.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-38397">8.0 год</td>
+              <td class="mono">485.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-38397">0.0 год</td>
             </tr>
           
             <tr>
@@ -1148,8 +1203,8 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m1" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m2" value="81" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39712" data-field="m3" value="136" placeholder="0"></td>
-              <td class="mono">209.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39712">8.0 год</td>
+              <td class="mono">217.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-39712">0.0 год</td>
             </tr>
           
             <tr>
@@ -1157,8 +1212,8 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39907" data-field="m1" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39907" data-field="m2" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39907" data-field="m3" value="88" placeholder="0"></td>
-              <td class="mono">80.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39907">8.0 год</td>
+              <td class="mono">88.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-39907">0.0 год</td>
             </tr>
           
             <tr>
@@ -1166,35 +1221,35 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m1" value="112" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m2" value="172.75" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="37874" data-field="m3" value="160" placeholder="0"></td>
-              <td class="mono">436.8</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-37874">8.0 год</td>
+              <td class="mono">444.8</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-37874">0.0 год</td>
             </tr>
           
             <tr>
               <td title="Смолякова Альона Євгеніївна">Смолякова Альона Євгеніївна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m1" value="161" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m2" value="183" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m3" value="168" placeholder="0"></td>
-              <td class="mono">503.0</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-31797">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="31797" data-field="m3" value="167" placeholder="0"></td>
+              <td class="mono">511.0</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-31797">0.0 год</td>
             </tr>
           
             <tr>
               <td title="Харитонюк Альона Володимирівна">Харитонюк Альона Володимирівна</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m1" value="141" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m2" value="166" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m3" value="152" placeholder="0"></td>
-              <td class="mono">451.3</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-32237">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32237" data-field="m3" value="152.25" placeholder="0"></td>
+              <td class="mono">451.0</td>
+              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-32237">8.3 год</td>
             </tr>
           
             <tr>
               <td title="Харитонюк Максим Олегович">Харитонюк Максим Олегович</td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m1" value="56" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m2" value="172.75" placeholder="0"></td>
-              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m3" value="168" placeholder="0"></td>
-              <td class="mono">387.3</td>
-              <td class="mono" style="font-weight: 700; color: var(--green-dark);" id="rem-cell-32238">8.0 год</td>
+              <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="32238" data-field="m3" value="166.5" placeholder="0"></td>
+              <td class="mono">395.3</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-32238">0.0 год</td>
             </tr>
           
             <tr>
@@ -1202,8 +1257,8 @@
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m1" value="" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m2" value="127.25" placeholder="0"></td>
               <td><input type="number" min="0" max="350" step="any" class="emp-q-input" data-tabno="39627" data-field="m3" value="168" placeholder="0"></td>
-              <td class="mono">287.3</td>
-              <td class="mono" style="font-weight:700; color:var(--green-dark);" id="rem-cell-39627">8.0 год</td>
+              <td class="mono">295.3</td>
+              <td class="mono" style="font-weight:700; color:var(--muted);" id="rem-cell-39627">0.0 год</td>
             </tr>
           </tbody>
           </table>
@@ -1256,10 +1311,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">19 023 062 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">387 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">53.4%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">23.3%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">19 783 074 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">395 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">56.3%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">25.6%</div></div>
               </div>
 
               <div class="daily-callout good">
@@ -1274,38 +1329,38 @@
                   </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub"><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 392 984</div>
-                <div class="nc-target mono">Ціль: 315 096</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 400 416</div>
+                <div class="nc-target mono">Ціль: 315 896</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 25 712</div>
-                <div class="nc-target mono">Ціль: 23 864</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 27 408</div>
+                <div class="nc-target mono">Ціль: 23 976</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 272</div>
-                <div class="nc-target mono">Ціль: 8 336</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 264</div>
+                <div class="nc-target mono">Ціль: 8 352</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 126 448</div>
-                <div class="nc-target mono">Ціль: 94 328</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 125 112</div>
+                <div class="nc-target mono">Ціль: 94 568</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 57 392</div>
-                <div class="nc-target mono">Ціль: 44 472</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 59 200</div>
+                <div class="nc-target mono">Ціль: 44 648</div>
               </div>
             
               <div class="norm-chip good">
@@ -1321,8 +1376,8 @@
                   <span style="color:var(--muted); font-weight:500;">6/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 39 387/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 983/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 1 042/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 11 791/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 559/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.7%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">15.6%</strong></div><div class="mini-struct-item warn"><span>Ent + KT</span><strong class="mono">12.0%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">9.0%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">19.9%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">11.2%</strong></div><div class="mini-struct-item warn"><span>Краса</span><strong class="mono">3.4%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.5%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.6%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 39 487/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 997/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 1 044/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 11 821/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 581/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.7%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">15.7%</strong></div><div class="mini-struct-item warn"><span>Ent + KT</span><strong class="mono">12.2%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">8.9%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">19.4%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">11.2%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">3.6%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.8%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.6%</strong></div></div>
                 </div>
               </details>
 
@@ -1351,7 +1406,7 @@
               <div class="emp-stats">
                 <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">19 302 759 ₴</div></div>
                 <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">451 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">57.6%</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">57.2%</div></div>
                 <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">37.2%</div></div>
               </div>
 
@@ -1373,31 +1428,31 @@
               <div class="norms-mini-grid">
               <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 342 208</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 342 400</div>
                 <div class="nc-target mono">Ціль: 290 352</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 30 216</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 30 232</div>
                 <div class="nc-target mono">Ціль: 21 712</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 448</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 456</div>
                 <div class="nc-target mono">Ціль: 7 704</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 98 864</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 98 920</div>
                 <div class="nc-target mono">Ціль: 86 584</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 680</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 712</div>
                 <div class="nc-target mono">Ціль: 41 544</div>
               </div>
             
@@ -1442,10 +1497,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">22 160 814 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">490 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">50.1%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">29.6%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">22 452 664 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">498 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">50.0%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">29.2%</div></div>
               </div>
 
               <div class="daily-callout good">
@@ -1460,38 +1515,38 @@
                   </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub"><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 361 992</div>
-                <div class="nc-target mono">Ціль: 287 840</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 360 864</div>
+                <div class="nc-target mono">Ціль: 288 912</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 22 184</div>
-                <div class="nc-target mono">Ціль: 21 576</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 22 080</div>
+                <div class="nc-target mono">Ціль: 21 704</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 8 584</div>
-                <div class="nc-target mono">Ціль: 7 624</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 8 536</div>
+                <div class="nc-target mono">Ціль: 7 648</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 110 736</div>
-                <div class="nc-target mono">Ціль: 85 792</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 111 952</div>
+                <div class="nc-target mono">Ціль: 86 120</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 57 312</div>
-                <div class="nc-target mono">Ціль: 41 400</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 58 712</div>
+                <div class="nc-target mono">Ціль: 41 584</div>
               </div>
             
               <div class="norm-chip good">
@@ -1507,8 +1562,8 @@
                   <span style="color:var(--muted); font-weight:500;">6/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 35 980/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 697/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 953/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 724/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 175/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">10.3%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.3%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">19.4%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">16.0%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">10.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">15.8%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">13.5%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.4%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.1%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.4%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 36 114/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 713/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 956/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 765/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 198/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">10.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.2%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">19.3%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">15.8%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">10.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">15.6%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">13.9%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.4%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.1%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.4%</strong></div></div>
                 </div>
               </details>
 
@@ -1535,10 +1590,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">20 695 246 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">540 / 8 год</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">21 222 409 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">548 / 0 год</div></div>
                 <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">54.0%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">27.1%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">26.6%</div></div>
               </div>
 
               <div class="daily-callout good">
@@ -1553,38 +1608,38 @@
                   </div>
                   <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub"><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 306 600</div>
-                <div class="nc-target mono">Ціль: 289 776</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 309 816</div>
+                <div class="nc-target mono">Ціль: 290 728</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 23 832</div>
-                <div class="nc-target mono">Ціль: 21 704</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 24 096</div>
+                <div class="nc-target mono">Ціль: 21 824</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 360</div>
-                <div class="nc-target mono">Ціль: 7 680</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 9 464</div>
+                <div class="nc-target mono">Ціль: 7 704</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 107 480</div>
-                <div class="nc-target mono">Ціль: 86 400</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 108 576</div>
+                <div class="nc-target mono">Ціль: 86 696</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 48 864</div>
-                <div class="nc-target mono">Ціль: 41 560</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 49 736</div>
+                <div class="nc-target mono">Ціль: 41 728</div>
               </div>
             
               <div class="norm-chip good">
@@ -1600,8 +1655,8 @@
                   <span style="color:var(--muted); font-weight:500;">6/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 36 222/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 713/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 960/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 800/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 195/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">16.1%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.2%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">15.6%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">17.0%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">9.6%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">12.0%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item warn"><span>Краса</span><strong class="mono">3.3%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">7.8%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">3.1%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 36 341/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 728/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 963/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 837/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 216/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">15.8%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.2%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">15.7%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">17.2%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">9.6%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">11.9%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">12.5%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">3.6%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">7.8%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">3.1%</strong></div></div>
                 </div>
               </details>
 
@@ -1624,17 +1679,17 @@
                     
                   </div>
                 </div>
-                <span class="cat-badge cat-same">Кат. 2 → 2</span>
+                <span class="cat-badge cat-up">Кат. 2 → 1</span>
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">19 527 844 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">494 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">51.4%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">31.7%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">20 040 631 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">502 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">51.2%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">30.9%</div></div>
               </div>
 
-              <div class="daily-callout warn">
+              <div class="daily-callout good">
                 <div>
                   <div class="dc-head-row">
                     <div class="dc-lbl">Статус атестації</div>
@@ -1644,40 +1699,40 @@
                       <option value="2">Ціль: 2 кат.</option>
                     </select>
                   </div>
-                  <div class="dc-val mono">Виконано 5 з 6 норм</div>
+                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>SER</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 316 240</div>
-                <div class="nc-target mono">Ціль: 286 472</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 319 376</div>
+                <div class="nc-target mono">Ціль: 287 560</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 22 728</div>
-                <div class="nc-target mono">Ціль: 21 576</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 22 680</div>
+                <div class="nc-target mono">Ціль: 21 704</div>
               </div>
             
-              <div class="norm-chip warn">
+              <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 368</div>
-                <div class="nc-target mono">Ціль: 7 584</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 7 752</div>
+                <div class="nc-target mono">Ціль: 7 608</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 88 216</div>
-                <div class="nc-target mono">Ціль: 85 352</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 89 088</div>
+                <div class="nc-target mono">Ціль: 85 688</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 46 856</div>
-                <div class="nc-target mono">Ціль: 41 432</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 46 952</div>
+                <div class="nc-target mono">Ціль: 41 624</div>
               </div>
             
               <div class="norm-chip good">
@@ -1690,11 +1745,11 @@
               <details class="card-details">
                 <summary>
                   <span>▾ План на день по всіх 5 нормах і структура %</span>
-                  <span style="color:var(--muted); font-weight:500;">5/6</span>
+                  <span style="color:var(--muted); font-weight:500;">6/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 35 809/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 697/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row warn"><span>SER (Сервіси) (ціль 948/год)</span><strong class="mono">20 922 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 669/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 179/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">12.3%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.1%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">22.4%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">13.5%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">9.1%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">14.5%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.2%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.2%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.3%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 35 945/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 713/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 951/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 10 711/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 5 203/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.0%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">22.8%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">13.4%</strong></div><div class="mini-struct-item warn"><span>AV</span><strong class="mono">9.1%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">14.2%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">12.6%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.1%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.1%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">2.4%</strong></div></div>
                 </div>
               </details>
 
@@ -1706,14 +1761,14 @@
               </div>
             </article>
           
-            <article class="emp-card " data-tabno="38397">
+            <article class="emp-card " data-tabno="34652">
               
               <div class="emp-head">
                 <div>
-                  <div class="emp-name"><span class="rank-num">6.</span>Кухарський Сергій Сергійович</div>
+                  <div class="emp-name"><span class="rank-num">6.</span>Іванова Яна Володимирівна</div>
                   <div class="emp-meta">
-                    <span>Таб. 38397</span>
-                    <span>• Стаж: 5 міс.</span>
+                    <span>Таб. 34652</span>
+                    <span>• Стаж: 20 міс.</span>
                     
                   </div>
                 </div>
@@ -1721,79 +1776,79 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">14 693 795 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">477 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">45.0%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">35.1%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">15 997 002 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">499 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">49.3%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">31.0%</div></div>
               </div>
 
-              <div class="daily-callout bad">
+              <div class="daily-callout good">
                 <div>
                   <div class="dc-head-row">
                     <div class="dc-lbl">Статус атестації</div>
-                    <select class="target-cat-select" data-target-tabno="38397" title="Вибрати цільову категорію">
-                      <option value="auto" selected="">Авто (1 кат.)</option>
+                    <select class="target-cat-select" data-target-tabno="34652" title="Вибрати цільову категорію">
+                      <option value="auto">Авто (1 кат.)</option>
                       <option value="1">Ціль: 1 кат.</option>
-                      <option value="2">Ціль: 2 кат.</option>
+                      <option value="2" selected="">Ціль: 2 кат.</option>
                     </select>
                   </div>
-                  <div class="dc-val mono">Виконано 2 з 6 норм</div>
+                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ, ДПТ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
-              <div class="norm-chip warn">
+              <div class="norm-chip good">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 246 440</div>
-                <div class="nc-target mono">Ціль: 280 856</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 256 592</div>
+                <div class="nc-target mono">Ціль: 210 192</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 21 008</div>
-                <div class="nc-target mono">Ціль: 20 904</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 19 112</div>
+                <div class="nc-target mono">Ціль: 15 624</div>
               </div>
             
-              <div class="norm-chip bad">
+              <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 544</div>
-                <div class="nc-target mono">Ціль: 7 456</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 088</div>
+                <div class="nc-target mono">Ціль: 4 848</div>
               </div>
             
-              <div class="norm-chip warn">
+              <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 74 952</div>
-                <div class="nc-target mono">Ціль: 83 616</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 82 472</div>
+                <div class="nc-target mono">Ціль: 62 096</div>
               </div>
             
-              <div class="norm-chip warn">
+              <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 37 072</div>
-                <div class="nc-target mono">Ціль: 40 448</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 58 560</div>
+                <div class="nc-target mono">Ціль: 30 104</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 92%</div>
-                <div class="nc-target mono">Ціль: 90%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 95%</div>
+                <div class="nc-target mono">Ціль: 85%</div>
               </div>
             </div>
 
               <details class="card-details">
                 <summary>
                   <span>▾ План на день по всіх 5 нормах і структура %</span>
-                  <span style="color:var(--muted); font-weight:500;">2/6</span>
+                  <span style="color:var(--muted); font-weight:500;">6/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 35 107/год)</span><strong class="mono">2 332 910 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 613/год)</span><strong class="mono">14 703 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 932/год)</span><strong class="mono">121 459 ₴/день</strong></div><div class="mini-daily-row warn"><span>КРАЩ (ціль 10 452/год)</span><strong class="mono">600 207 ₴/день</strong></div><div class="mini-daily-row warn"><span>ДПТ (ціль 5 056/год)</span><strong class="mono">241 742 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">15.2%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.3%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">19.4%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">19.1%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">7.1%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">9.7%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">10.8%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.2%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">8.5%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">2.2%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 26 274/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 1 953/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 606/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 7 762/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 3 763/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">17.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.8%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">10.6%</strong></div><div class="mini-struct-item warn"><span>Ent + KT</span><strong class="mono">11.1%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">11.1%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">14.8%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">17.5%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">5.3%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.4%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">2.0%</strong></div></div>
                 </div>
               </details>
 
               <div class="card-footer">
-                <button class="btn btn-outline btn-sm btn-open-modal js-only" data-tabno="38397" type="button">Деталі та години</button>
-                <button class="btn btn-outline btn-sm btn-pin-card" data-pin="38397" type="button">
+                <button class="btn btn-outline btn-sm btn-open-modal js-only" data-tabno="34652" type="button">Деталі та години</button>
+                <button class="btn btn-outline btn-sm btn-pin-card" data-pin="34652" type="button">
                   ☆ Це я
                 </button>
               </div>
@@ -1814,10 +1869,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">2 238 263 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">80 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">43.3%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">34.4%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">2 507 310 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">88 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">42.7%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">31.0%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -1832,37 +1887,37 @@
                   </div>
                   <div class="dc-val mono">Виконано 3 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 223 824</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 227 936</div>
                 <div class="nc-target mono">Ціль: 260 800</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 30 768</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 33 520</div>
                 <div class="nc-target mono">Ціль: 21 600</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 728</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 936</div>
                 <div class="nc-target mono">Ціль: 5 880</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 336</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 60 168</div>
                 <div class="nc-target mono">Ціль: 78 400</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 40 976</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 41 344</div>
                 <div class="nc-target mono">Ціль: 39 200</div>
               </div>
             
@@ -1879,8 +1934,8 @@
                   <span style="color:var(--muted); font-weight:500;">3/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 32 600/год)</span><strong class="mono">630 560 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 700/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 735/год)</span><strong class="mono">37 400 ₴/день</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 800/год)</span><strong class="mono">249 040 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 4 900/год)</span><strong class="mono">21 440 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">11.1%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">14.5%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">14.9%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">7.3%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">12.4%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">10.6%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">7.7%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">13.7%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.2%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 32 600/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 700/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 735/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 800/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 4 900/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">13.6%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">13.2%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">15.5%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">6.5%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">11.1%</strong></div><div class="mini-struct-item bad"><span>SDA (ДПТ)</span><strong class="mono">10.1%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">8.1%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">14.7%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.3%</strong></div></div>
                 </div>
               </details>
 
@@ -1892,14 +1947,14 @@
               </div>
             </article>
           
-            <article class="emp-card " data-tabno="34652">
+            <article class="emp-card " data-tabno="38397">
               
               <div class="emp-head">
                 <div>
-                  <div class="emp-name"><span class="rank-num">8.</span>Іванова Яна Володимирівна</div>
+                  <div class="emp-name"><span class="rank-num">8.</span>Кухарський Сергій Сергійович</div>
                   <div class="emp-meta">
-                    <span>Таб. 34652</span>
-                    <span>• Стаж: 20 міс.</span>
+                    <span>Таб. 38397</span>
+                    <span>• Стаж: 5 міс.</span>
                     
                   </div>
                 </div>
@@ -1907,79 +1962,79 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">15 020 181 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">491 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">47.1%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">27.7%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">15 050 884 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">485 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">45.2%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">34.3%</div></div>
               </div>
 
-              <div class="daily-callout good">
+              <div class="daily-callout bad">
                 <div>
                   <div class="dc-head-row">
                     <div class="dc-lbl">Статус атестації</div>
-                    <select class="target-cat-select" data-target-tabno="34652" title="Вибрати цільову категорію">
-                      <option value="auto">Авто (1 кат.)</option>
+                    <select class="target-cat-select" data-target-tabno="38397" title="Вибрати цільову категорію">
+                      <option value="auto" selected="">Авто (1 кат.)</option>
                       <option value="1">Ціль: 1 кат.</option>
-                      <option value="2" selected="">Ціль: 2 кат.</option>
+                      <option value="2">Ціль: 2 кат.</option>
                     </select>
                   </div>
-                  <div class="dc-val mono">Усі 6 з 6 норм виконано!</div>
+                  <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, SER, КРАЩ, ДПТ</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
-              <div class="norm-chip good">
+              <div class="norm-chip warn">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 244 856</div>
-                <div class="nc-target mono">Ціль: 209 360</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 248 264</div>
+                <div class="nc-target mono">Ціль: 282 088</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 17 672</div>
-                <div class="nc-target mono">Ціль: 15 520</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 21 112</div>
+                <div class="nc-target mono">Ціль: 21 048</div>
               </div>
             
-              <div class="norm-chip good">
+              <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 008</div>
-                <div class="nc-target mono">Ціль: 4 832</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 5 640</div>
+                <div class="nc-target mono">Ціль: 7 480</div>
               </div>
             
-              <div class="norm-chip good">
+              <div class="norm-chip warn">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 81 136</div>
-                <div class="nc-target mono">Ціль: 61 832</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 75 112</div>
+                <div class="nc-target mono">Ціль: 83 992</div>
               </div>
             
-              <div class="norm-chip good">
+              <div class="norm-chip warn">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 56 880</div>
-                <div class="nc-target mono">Ціль: 29 952</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 38 488</div>
+                <div class="nc-target mono">Ціль: 40 664</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">Знання FEED</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 95%</div>
-                <div class="nc-target mono">Ціль: 85%</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 92%</div>
+                <div class="nc-target mono">Ціль: 90%</div>
               </div>
             </div>
 
               <details class="card-details">
                 <summary>
                   <span>▾ План на день по всіх 5 нормах і структура %</span>
-                  <span style="color:var(--muted); font-weight:500;">6/6</span>
+                  <span style="color:var(--muted); font-weight:500;">2/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row good"><span>Виторг TTL (ціль 26 170/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 1 940/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 604/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 7 729/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 3 744/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">16.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.5%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">11.3%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">10.3%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">11.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">15.3%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">17.8%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">5.4%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.2%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">2.0%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 35 261/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ACC + HOME (ціль 2 631/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 935/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row warn"><span>КРАЩ (ціль 10 499/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row warn"><span>ДПТ (ціль 5 083/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item warn"><span>Tel + Inn</span><strong class="mono">14.9%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.3%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">19.4%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">18.7%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">7.0%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">10.3%</strong></div><div class="mini-struct-item warn"><span>SDA (ДПТ)</span><strong class="mono">11.1%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.4%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">8.5%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">2.3%</strong></div></div>
                 </div>
               </details>
 
               <div class="card-footer">
-                <button class="btn btn-outline btn-sm btn-open-modal js-only" data-tabno="34652" type="button">Деталі та години</button>
-                <button class="btn btn-outline btn-sm btn-pin-card" data-pin="34652" type="button">
+                <button class="btn btn-outline btn-sm btn-open-modal js-only" data-tabno="38397" type="button">Деталі та години</button>
+                <button class="btn btn-outline btn-sm btn-pin-card" data-pin="38397" type="button">
                   ☆ Це я
                 </button>
               </div>
@@ -2000,10 +2055,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">12 438 224 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">463 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">36.7%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">24.6%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">12 987 798 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">471 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">36.8%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">23.6%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2018,38 +2073,38 @@
                   </div>
                   <div class="dc-val mono">Виконано 3 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, ДПТ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, ДПТ</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 214 800</div>
-                <div class="nc-target mono">Ціль: 220 168</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 220 480</div>
+                <div class="nc-target mono">Ціль: 220 872</div>
               </div>
             
               <div class="norm-chip warn">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 072</div>
-                <div class="nc-target mono">Ціль: 16 312</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 16 240</div>
+                <div class="nc-target mono">Ціль: 16 408</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 408</div>
-                <div class="nc-target mono">Ціль: 5 088</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 6 512</div>
+                <div class="nc-target mono">Ціль: 5 096</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 73 976</div>
-                <div class="nc-target mono">Ціль: 65 384</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 76 096</div>
+                <div class="nc-target mono">Ціль: 65 608</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 25 656</div>
-                <div class="nc-target mono">Ціль: 31 176</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 25 968</div>
+                <div class="nc-target mono">Ціль: 31 312</div>
               </div>
             
               <div class="norm-chip good">
@@ -2065,8 +2120,8 @@
                   <span style="color:var(--muted); font-weight:500;">3/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 27 521/год)</span><strong class="mono">531 009 ₴/день</strong></div><div class="mini-daily-row warn"><span>ACC + HOME (ціль 2 039/год)</span><strong class="mono">30 210 ₴/день</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 636/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 8 173/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row bad"><span>ДПТ (ціль 3 897/год)</span><strong class="mono">350 819 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">19.3%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.7%</strong></div><div class="mini-struct-item warn"><span>Apple</span><strong class="mono">16.8%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">13.6%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">10.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">15.6%</strong></div><div class="mini-struct-item bad"><span>SDA (ДПТ)</span><strong class="mono">10.2%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">1.7%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">7.5%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">3.0%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 27 609/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row warn"><span>ACC + HOME (ціль 2 051/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>SER (Сервіси) (ціль 637/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 8 201/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ДПТ (ціль 3 914/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">19.0%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.0%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">17.8%</strong></div><div class="mini-struct-item good"><span>Ent + KT</span><strong class="mono">13.7%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">10.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">14.9%</strong></div><div class="mini-struct-item bad"><span>SDA (ДПТ)</span><strong class="mono">10.1%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">1.7%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.4%</strong></div><div class="mini-struct-item good"><span>SER</span><strong class="mono">3.0%</strong></div></div>
                 </div>
               </details>
 
@@ -2093,10 +2148,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">11 278 729 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">437 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">28.3%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">15.6%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">11 626 927 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">445 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">28.2%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">15.2%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2111,38 +2166,38 @@
                   </div>
                   <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, ДПТ, FEED</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, ДПТ, FEED</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 206 592</div>
-                <div class="nc-target mono">Ціль: 220 064</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 209 144</div>
+                <div class="nc-target mono">Ціль: 220 808</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 184</div>
-                <div class="nc-target mono">Ціль: 16 240</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 384</div>
+                <div class="nc-target mono">Ціль: 16 336</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 864</div>
-                <div class="nc-target mono">Ціль: 5 088</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 920</div>
+                <div class="nc-target mono">Ціль: 5 104</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 77 584</div>
-                <div class="nc-target mono">Ціль: 65 368</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 77 640</div>
+                <div class="nc-target mono">Ціль: 65 600</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 25 576</div>
-                <div class="nc-target mono">Ціль: 31 056</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 25 560</div>
+                <div class="nc-target mono">Ціль: 31 208</div>
               </div>
             
               <div class="norm-chip warn">
@@ -2158,8 +2213,8 @@
                   <span style="color:var(--muted); font-weight:500;">1/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 27 508/год)</span><strong class="mono">955 551 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 030/год)</span><strong class="mono">237 672 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 636/год)</span><strong class="mono">71 911 ₴/день</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 8 171/год)</span><strong class="mono">0 ₴/день</strong></div><div class="mini-daily-row bad"><span>ДПТ (ціль 3 882/год)</span><strong class="mono">330 230 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">19.9%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.4%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">18.0%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">9.9%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">15.1%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">15.0%</strong></div><div class="mini-struct-item bad"><span>SDA (ДПТ)</span><strong class="mono">10.3%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.0%</strong></div><div class="mini-struct-item bad"><span>ACC + HOME</span><strong class="mono">5.9%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">1.9%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 27 601/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 042/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 638/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>КРАЩ (ціль 8 200/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ДПТ (ціль 3 901/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">19.7%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.8%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">18.3%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">10.2%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">15.0%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">14.5%</strong></div><div class="mini-struct-item bad"><span>SDA (ДПТ)</span><strong class="mono">10.1%</strong></div><div class="mini-struct-item bad"><span>Краса</span><strong class="mono">2.1%</strong></div><div class="mini-struct-item bad"><span>ACC + HOME</span><strong class="mono">5.9%</strong></div><div class="mini-struct-item warn"><span>SER</span><strong class="mono">1.9%</strong></div></div>
                 </div>
               </details>
 
@@ -2186,10 +2241,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">12 495 460 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">503 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">40.4%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">26.1%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">12 670 936 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">511 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">40.2%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">25.8%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2204,38 +2259,38 @@
                   </div>
                   <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip warn">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 198 736</div>
-                <div class="nc-target mono">Ціль: 213 624</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 198 368</div>
+                <div class="nc-target mono">Ціль: 214 376</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 752</div>
-                <div class="nc-target mono">Ціль: 15 704</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 12 872</div>
+                <div class="nc-target mono">Ціль: 15 800</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 208</div>
-                <div class="nc-target mono">Ціль: 4 936</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 3 192</div>
+                <div class="nc-target mono">Ціль: 4 952</div>
               </div>
             
               <div class="norm-chip warn">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 696</div>
-                <div class="nc-target mono">Ціль: 63 256</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 904</div>
+                <div class="nc-target mono">Ціль: 63 496</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 43 408</div>
-                <div class="nc-target mono">Ціль: 30 240</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 43 912</div>
+                <div class="nc-target mono">Ціль: 30 376</div>
               </div>
             
               <div class="norm-chip good">
@@ -2251,8 +2306,8 @@
                   <span style="color:var(--muted); font-weight:500;">2/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 26 703/год)</span><strong class="mono">1 149 707 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 1 963/год)</span><strong class="mono">201 311 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 617/год)</span><strong class="mono">113 584 ₴/день</strong></div><div class="mini-daily-row warn"><span>КРАЩ (ціль 7 907/год)</span><strong class="mono">161 341 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 3 780/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">7.5%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.4%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">8.8%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">8.1%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">13.5%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">27.4%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">17.3%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.5%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.4%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.6%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row warn"><span>Виторг TTL (ціль 26 797/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 1 975/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 619/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row warn"><span>КРАЩ (ціль 7 937/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 3 797/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">7.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.4%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">8.6%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">7.9%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">13.7%</strong></div><div class="mini-struct-item good"><span>MDA (ВПТ)</span><strong class="mono">27.3%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">17.6%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.5%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.5%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.6%</strong></div></div>
                 </div>
               </details>
 
@@ -2279,10 +2334,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">3 776 110 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">209 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">31.0%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">5.2%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">3 991 732 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">217 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">31.5%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">4.9%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2297,38 +2352,38 @@
                   </div>
                   <div class="dc-val mono">Виконано 2 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 144 544</div>
-                <div class="nc-target mono">Ціль: 250 336</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 147 160</div>
+                <div class="nc-target mono">Ціль: 250 728</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 192</div>
-                <div class="nc-target mono">Ціль: 19 296</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 216</div>
+                <div class="nc-target mono">Ціль: 19 376</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 224</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 2 272</div>
                 <div class="nc-target mono">Ціль: 5 744</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 59 368</div>
-                <div class="nc-target mono">Ціль: 75 200</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 61 136</div>
+                <div class="nc-target mono">Ціль: 75 320</div>
               </div>
             
               <div class="norm-chip good">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 43 984</div>
-                <div class="nc-target mono">Ціль: 35 720</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 46 416</div>
+                <div class="nc-target mono">Ціль: 35 848</div>
               </div>
             
               <div class="norm-chip good">
@@ -2344,8 +2399,8 @@
                   <span style="color:var(--muted); font-weight:500;">2/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 31 292/год)</span><strong class="mono">3 014 152 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 412/год)</span><strong class="mono">257 138 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 718/год)</span><strong class="mono">97 704 ₴/день</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 400/год)</span><strong class="mono">488 811 ₴/день</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 4 465/год)</span><strong class="mono">0 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">7.6%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">13.0%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">1.7%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">21.8%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">14.3%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">25.8%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.6%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">7.0%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.5%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 31 341/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 422/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 718/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 415/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row good"><span>ДПТ (ціль 4 481/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item bad"><span>Tel + Inn</span><strong class="mono">7.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">12.3%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">1.6%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">22.7%</strong></div><div class="mini-struct-item warn"><span>MDA (ВПТ)</span><strong class="mono">13.5%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">26.1%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">5.5%</strong></div><div class="mini-struct-item warn"><span>ACC + HOME</span><strong class="mono">6.9%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.5%</strong></div></div>
                 </div>
               </details>
 
@@ -2372,10 +2427,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">2 657 592 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">152 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">33.6%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">9.3%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">2 866 029 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">160 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">34.6%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">8.6%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2390,37 +2445,37 @@
                   </div>
                   <div class="dc-val mono">Виконано 1 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ</b></div><div>Залишилось 0 год (0 дн.)</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 139 640</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 143 304</div>
                 <div class="nc-target mono">Ціль: 260 800</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 14 208</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 15 152</div>
                 <div class="nc-target mono">Ціль: 21 600</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 536</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 528</div>
                 <div class="nc-target mono">Ціль: 5 880</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 49 400</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 51 552</div>
                 <div class="nc-target mono">Ціль: 78 400</div>
               </div>
             
-              <div class="norm-chip bad">
+              <div class="norm-chip warn">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 29 064</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 34 152</div>
                 <div class="nc-target mono">Ціль: 39 200</div>
               </div>
             
@@ -2437,8 +2492,8 @@
                   <span style="color:var(--muted); font-weight:500;">1/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 32 600/год)</span><strong class="mono">2 566 626 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 700/год)</span><strong class="mono">162 279 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 735/год)</span><strong class="mono">88 552 ₴/день</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 800/год)</span><strong class="mono">630 306 ₴/день</strong></div><div class="mini-daily-row bad"><span>ДПТ (ціль 4 900/год)</span><strong class="mono">232 101 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">23.1%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.8%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">11.5%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">6.6%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">12.1%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">9.0%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">15.2%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">5.6%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">10.2%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.1%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 32 600/год)</span><strong class="mono">75 458 240 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 700/год)</span><strong class="mono">4 148 320 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 735/год)</span><strong class="mono">2 791 160 ₴/день</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 800/год)</span><strong class="mono">17 261 120 ₴/день</strong></div><div class="mini-daily-row warn"><span>ДПТ (ціль 4 900/год)</span><strong class="mono">3 269 920 ₴/день</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">22.5%</strong></div><div class="mini-struct-item good"><span>Ref</span><strong class="mono">1.7%</strong></div><div class="mini-struct-item bad"><span>Apple</span><strong class="mono">10.6%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">6.5%</strong></div><div class="mini-struct-item good"><span>AV</span><strong class="mono">11.3%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">8.3%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">18.1%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">5.8%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">10.6%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">1.1%</strong></div></div>
                 </div>
               </details>
 
@@ -2465,10 +2520,10 @@
               </div>
 
               <div class="emp-stats">
-                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">5 025 072 ₴</div></div>
-                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">287 / 8 год</div></div>
-                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">32.0%</div></div>
-                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">30.3%</div></div>
+                <div class="stat-item"><div class="s-lbl">Виторг TTL</div><div class="s-val mono">5 317 470 ₴</div></div>
+                <div class="stat-item"><div class="s-lbl">Табель / Залишок</div><div class="s-val mono">295 / 0 год</div></div>
+                <div class="stat-item"><div class="s-lbl">КОП TTL</div><div class="s-val mono">32.5%</div></div>
+                <div class="stat-item"><div class="s-lbl">Pick-Up</div><div class="s-val mono">28.7%</div></div>
               </div>
 
               <div class="daily-callout bad">
@@ -2483,38 +2538,38 @@
                   </div>
                   <div class="dc-val mono">Виконано 0 з 6 норм</div>
                 </div>
-                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Залишилось 8 год (1 дн.)</div></div>
+                <div class="dc-sub"><div>Підтягнути: <b>Виторг TTL, ACC + HOME, SER, КРАЩ, ДПТ, FEED</b></div><div>Години закриті</div></div>
               </div>
 
               <div class="norms-mini-grid">
               <div class="norm-chip bad">
                 <div class="nc-name">Виторг TTL (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 139 952</div>
-                <div class="nc-target mono">Ціль: 249 144</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 144 080</div>
+                <div class="nc-target mono">Ціль: 249 464</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">ACC + HOME (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 696</div>
-                <div class="nc-target mono">Ціль: 19 032</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 10 816</div>
+                <div class="nc-target mono">Ціль: 19 104</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">SER (Сервіси) (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 128</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 1 144</div>
                 <div class="nc-target mono">Ціль: 5 728</div>
               </div>
             
               <div class="norm-chip bad">
                 <div class="nc-name">КРАЩ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 40 584</div>
-                <div class="nc-target mono">Ціль: 74 832</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 41 208</div>
+                <div class="nc-target mono">Ціль: 74 936</div>
               </div>
             
               <div class="norm-chip warn">
                 <div class="nc-name">ДПТ (₴/день)</div>
-                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 31 608</div>
-                <div class="nc-target mono">Ціль: 35 328</div>
+                <div class="nc-fact mono"><span style="font-weight:500;font-size:11px;color:var(--muted);">Факт:</span> 32 816</div>
+                <div class="nc-target mono">Ціль: 35 432</div>
               </div>
             
               <div class="norm-chip warn">
@@ -2530,8 +2585,8 @@
                   <span style="color:var(--muted); font-weight:500;">0/6</span>
                 </summary>
                 <div class="details-inner">
-                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 31 143/год)</span><strong class="mono">4 169 819 ₴/день</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 379/год)</span><strong class="mono">318 347 ₴/день</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 716/год)</span><strong class="mono">170 897 ₴/день</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 354/год)</span><strong class="mono">1 304 549 ₴/день</strong></div><div class="mini-daily-row warn"><span>ДПТ (ціль 4 416/год)</span><strong class="mono">168 899 ₴/день</strong></div></div>
-                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">22.3%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">24.6%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">4.7%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">7.8%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">6.2%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">18.3%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.3%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">7.6%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">0.8%</strong></div></div>
+                  <div class="mini-daily-list"><div class="mini-daily-row bad"><span>Виторг TTL (ціль 31 183/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>ACC + HOME (ціль 2 388/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>SER (Сервіси) (ціль 716/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row bad"><span>КРАЩ (ціль 9 367/год)</span><strong class="mono">—</strong></div><div class="mini-daily-row warn"><span>ДПТ (ціль 4 429/год)</span><strong class="mono">—</strong></div></div>
+                  <div class="mini-struct-grid"><div class="mini-struct-item good"><span>Tel + Inn</span><strong class="mono">21.4%</strong></div><div class="mini-struct-item bad"><span>Ref</span><strong class="mono">0.0%</strong></div><div class="mini-struct-item good"><span>Apple</span><strong class="mono">25.6%</strong></div><div class="mini-struct-item bad"><span>Ent + KT</span><strong class="mono">4.6%</strong></div><div class="mini-struct-item bad"><span>AV</span><strong class="mono">7.4%</strong></div><div class="mini-struct-item bad"><span>MDA (ВПТ)</span><strong class="mono">6.9%</strong></div><div class="mini-struct-item good"><span>SDA (ДПТ)</span><strong class="mono">18.6%</strong></div><div class="mini-struct-item good"><span>Краса</span><strong class="mono">4.2%</strong></div><div class="mini-struct-item good"><span>ACC + HOME</span><strong class="mono">7.5%</strong></div><div class="mini-struct-item bad"><span>SER</span><strong class="mono">0.8%</strong></div></div>
                 </div>
               </details>
 
@@ -2574,7 +2629,7 @@
     (function () {
       const STORAGE_KEY = 'comfy_sales_rating_v1';
       const GH_STORAGE_KEY = 'comfy_sales_rating_gh_v1';
-      const EMBEDDED_SNAPSHOT = /*__EMBEDDED_STATE__*/{"data":{"meta":{"title":"Рейтинг торгового персоналу на 31.12.2026 09:04","period":"Період продажів: 01.10.2026 - 30.12.2026","storeName":"Магазин","storeCategory":"А"},"store":{"hours":8141.75,"revenueTTL":201490762.61,"kopTotal":47.04,"kopRetail":37.59,"revPerHr":29073,"struct":{"telInn":14.8781,"ref":0.9495999999999999,"apple":17.0549,"entKt":13.139999999999999,"av":10.1721,"mda":14.9728,"sda":13.0553,"beauty":3.4184,"accHome":7.4011,"ser":2.3074999999999997}},"employees":[{"tabNo":"32238","name":"Харитонюк Максим Олегович","sex":"Ч","position":"Прод","currentCat":1,"potentialCat":1,"monthsOnPos":78,"traineePeriod":"-","hireDate":"18.06.2020","hoursWorked":387.25,"revenueTTL":19023062,"kopTotal":53.38,"kopRetail":33.838110443569704,"pickupSum":4426645,"pickupPct":23.269886835252915,"pickupPcs":826,"rank":1,"norms":{"ttl":{"norm1":39387,"norm2":28992,"fact":49123,"dev1":3770266,"dev2":7795729.75},"acc":{"norm1":2983,"norm2":2159,"fact":3214,"dev1":89454.75,"dev2":408548.75},"ser":{"norm1":1042,"norm2":669,"fact":1284,"dev1":93714.5,"dev2":238158.75},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":11791,"norm2":8656,"fact":15806,"dev1":1554808.75,"dev2":2768837.5},"dpt":{"norm1":5559,"norm2":4080,"fact":7174,"dev1":625408.75,"dev2":1198151.5}},"struct":{"telInn":12.57049995421347,"ref":0.6827,"apple":15.6227,"entKt":11.986372120324267,"av":8.970753499094942,"mda":19.874082311249367,"sda":11.249808259048939,"beauty":3.3545,"accHome":6.542995023619226,"ser":2.613406821677814}},{"tabNo":"29187","name":"Крук Діана Олександрівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":1,"monthsOnPos":43,"traineePeriod":"-","hireDate":"25.05.2023","hoursWorked":489.75,"revenueTTL":22160813.5,"kopTotal":50.13999999999999,"kopRetail":30.822514273830198,"pickupSum":6565705.5,"pickupPct":29.627547291980054,"pickupPcs":1031,"rank":3,"norms":{"ttl":{"norm1":35980,"norm2":26480,"fact":45249,"dev1":4539492.75,"dev2":9192117.75},"acc":{"norm1":2697,"norm2":1951,"fact":2773,"dev1":37221,"dev2":402574.5},"ser":{"norm1":953,"norm2":612,"fact":1073,"dev1":58770,"dev2":225774.75},"feed":{"norm1":90,"norm2":85,"fact":91,"dev1":0,"dev2":0},"krash":{"norm1":10724,"norm2":7832,"fact":13842,"dev1":1527040.5,"dev2":2943397.5},"dpt":{"norm1":5175,"norm2":3762,"fact":7164,"dev1":974112.75,"dev2":1666129.5}},"struct":{"telInn":10.322373770258931,"ref":0.2531,"apple":19.3974,"entKt":16.015025802189076,"av":10.666991083156763,"mda":15.843452678305333,"sda":13.477366252822803,"beauty":2.3547,"accHome":6.128391902219654,"ser":2.3706304824955997}},{"tabNo":"32237","name":"Харитонюк Альона Володимирівна","sex":"Ж","position":"Прод","currentCat":2,"potentialCat":1,"monthsOnPos":31,"traineePeriod":"-","hireDate":"01.05.2024","hoursWorked":451.25,"revenueTTL":19302759.18,"kopTotal":57.57,"kopRetail":33.3279324597322,"pickupSum":7173380,"pickupPct":37.16245917543483,"pickupPcs":1276,"rank":2,"norms":{"ttl":{"norm1":36294,"norm2":26712,"fact":42776,"dev1":2925002.5,"dev2":7248880},"acc":{"norm1":2714,"norm2":1963,"fact":3777,"dev1":479678.75,"dev2":818567.5},"ser":{"norm1":963,"norm2":618,"fact":1306,"dev1":154778.75,"dev2":310460},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":10823,"norm2":7910,"fact":12358,"dev1":692668.75,"dev2":2007160},"dpt":{"norm1":5193,"norm2":3780,"fact":7710,"dev1":1135796.25,"dev2":1773412.5}},"struct":{"telInn":15.064825566559236,"ref":1.1825999999999999,"apple":18.898400000000002,"entKt":10.560288200207449,"av":9.071195385446444,"mda":12.89560200584754,"sda":13.580571438284919,"beauty":4.4425,"accHome":8.83005462641844,"ser":3.0534546616044973}},{"tabNo":"36950","name":"Крупеня Ростислав Олександрович","sex":"Ч","position":"Прод","currentCat":2,"potentialCat":2,"monthsOnPos":10,"traineePeriod":"-","hireDate":"02.02.2026","hoursWorked":494,"revenueTTL":19527844,"kopTotal":51.39,"kopRetail":31.189051119153397,"pickupSum":6187174,"pickupPct":31.683856138957278,"pickupPcs":1235,"rank":5,"norms":{"ttl":{"norm1":35809,"norm2":26353,"fact":39530,"dev1":1838174,"dev2":6509438},"acc":{"norm1":2697,"norm2":1952,"fact":2841,"dev1":71136,"dev2":439166},"ser":{"norm1":948,"norm2":608,"fact":921,"dev1":-13338,"dev2":154622},"feed":{"norm1":90,"norm2":85,"fact":97,"dev1":0,"dev2":0},"krash":{"norm1":10669,"norm2":7789,"fact":11027,"dev1":176852,"dev2":1599572},"dpt":{"norm1":5179,"norm2":3762,"fact":5857,"dev1":334932,"dev2":1034930}},"struct":{"telInn":12.322507287542853,"ref":1.0717,"apple":22.3897,"entKt":13.487459240252022,"av":9.138499877405822,"mda":14.497237892723847,"sda":12.615289224965132,"beauty":2.2011,"accHome":7.186277194758419,"ser":2.3295249593349885}},{"tabNo":"38985","name":"Ващенко Максим Геннадійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":1,"monthsOnPos":3,"traineePeriod":"24.09 - 22.11","hireDate":"24.09.2026","hoursWorked":540,"revenueTTL":20695246,"kopTotal":54,"kopRetail":36.582307326553895,"pickupSum":5611112,"pickupPct":27.11304808843538,"pickupPcs":1059,"rank":4,"norms":{"ttl":{"norm1":36222,"norm2":26659,"fact":38325,"dev1":1135620,"dev2":6299640},"acc":{"norm1":2713,"norm2":1963,"fact":2979,"dev1":143640,"dev2":548640},"ser":{"norm1":960,"norm2":616,"fact":1170,"dev1":113400,"dev2":299160},"feed":{"norm1":90,"norm2":85,"fact":96,"dev1":0,"dev2":0},"krash":{"norm1":10800,"norm2":7891,"fact":13435,"dev1":1422900,"dev2":2993760},"dpt":{"norm1":5195,"norm2":3780,"fact":6108,"dev1":493020,"dev2":1257120}},"struct":{"telInn":16.149404554070053,"ref":1.1807,"apple":15.5634,"entKt":16.999295393734386,"av":9.62859779487521,"mda":12.00565579167312,"sda":12.605175120894915,"beauty":3.3326000000000002,"accHome":7.773466427990273,"ser":3.052425663362494}},{"tabNo":"38397","name":"Кухарський Сергій Сергійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":2,"monthsOnPos":5,"traineePeriod":"-","hireDate":"13.07.2026","hoursWorked":477,"revenueTTL":14693795,"kopTotal":45.03,"kopRetail":29.1582262259856,"pickupSum":5161085,"pickupPct":35.12424802442119,"pickupPcs":853,"rank":6,"norms":{"ttl":{"norm1":35107,"norm2":25837,"fact":30805,"dev1":-2052054,"dev2":2369736},"acc":{"norm1":2613,"norm2":1889,"fact":2626,"dev1":6201,"dev2":351549},"ser":{"norm1":932,"norm2":598,"fact":693,"dev1":-114003,"dev2":45315},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":10452,"norm2":7623,"fact":9369,"dev1":-516591,"dev2":832842},"dpt":{"norm1":5056,"norm2":3667,"fact":4634,"dev1":-201294,"dev2":461259}},"struct":{"telInn":15.222405103650896,"ref":1.3039,"apple":19.4491,"entKt":19.09984452620987,"av":7.126838233417574,"mda":9.715352636946411,"sda":10.841875771371521,"beauty":4.2019,"accHome":8.525353729244214,"ser":2.2497523614559753}},{"tabNo":"34652","name":"Іванова Яна Володимирівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":2,"monthsOnPos":20,"traineePeriod":"-","hireDate":"17.04.2025","hoursWorked":490.75,"revenueTTL":15020180.93,"kopTotal":47.11,"kopRetail":32.808585421528804,"pickupSum":4167688,"pickupPct":27.747255638417933,"pickupPcs":767,"rank":8,"norms":{"ttl":{"norm1":35561,"norm2":26170,"fact":30607,"dev1":-2431175.5,"dev2":2177457.75},"acc":{"norm1":2680,"norm2":1940,"fact":2209,"dev1":-231143.25,"dev2":132011.75},"ser":{"norm1":941,"norm2":604,"fact":626,"dev1":-154586.25,"dev2":10796.5},"feed":{"norm1":90,"norm2":85,"fact":95,"dev1":0,"dev2":0},"krash":{"norm1":10591,"norm2":7729,"fact":10142,"dev1":-220346.75,"dev2":1184179.75},"dpt":{"norm1":5159,"norm2":3744,"fact":7110,"dev1":957453.25,"dev2":1651864.5}},"struct":{"telInn":16.364636427851607,"ref":0.5059,"apple":11.2901,"entKt":10.310688048416205,"av":11.665358814023287,"mda":15.298516979981544,"sda":17.84726171071496,"beauty":5.3833,"accHome":7.218441675589057,"ser":2.046919417501318}},{"tabNo":"39907","name":"Макаров Нікіта Олексійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":0,"traineePeriod":"-","hireDate":"18.12.2026","hoursWorked":80,"revenueTTL":2238263,"kopTotal":43.28,"kopRetail":24.258194406575,"pickupSum":769257,"pickupPct":34.36848127320158,"pickupPcs":158,"rank":7,"norms":{"ttl":{"norm1":44300,"norm2":32600,"fact":27978,"dev1":-1305760,"dev2":-369760},"acc":{"norm1":3700,"norm2":2700,"fact":3846,"dev1":11680,"dev2":91680},"ser":{"norm1":1140,"norm2":735,"fact":341,"dev1":-63920,"dev2":-31520},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":13300,"norm2":9800,"fact":7667,"dev1":-450640,"dev2":-170640},"dpt":{"norm1":6640,"norm2":4900,"fact":5122,"dev1":-121440,"dev2":17760}},"struct":{"telInn":11.149851469644094,"ref":0,"apple":14.4895,"entKt":14.933589126925655,"av":7.310892419702242,"mda":12.388803281830599,"sda":10.590980595220492,"beauty":7.7144,"accHome":13.74753547728752,"ser":1.22054468129974}},{"tabNo":"38410","name":"Карук Кірілл Сергійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":5,"traineePeriod":"-","hireDate":"15.07.2026","hoursWorked":463.25,"revenueTTL":12438224,"kopTotal":36.730000000000004,"kopRetail":25.6402891656142,"pickupSum":3064098,"pickupPct":24.634529817118587,"pickupPcs":562,"rank":9,"norms":{"ttl":{"norm1":37392,"norm2":27521,"fact":26850,"dev1":-4883581.5,"dev2":-310840.75},"acc":{"norm1":2818,"norm2":2039,"fact":2009,"dev1":-374769.25,"dev2":-13897.5},"ser":{"norm1":990,"norm2":636,"fact":801,"dev1":-87554.25,"dev2":76436.25},"feed":{"norm1":90,"norm2":85,"fact":93,"dev1":0,"dev2":0},"krash":{"norm1":11166,"norm2":8173,"fact":9247,"dev1":-888976.75,"dev2":497530.5},"dpt":{"norm1":5338,"norm2":3897,"fact":3207,"dev1":-987185.75,"dev2":-319642.5}},"struct":{"telInn":19.307209775286246,"ref":0.719,"apple":16.836100000000002,"entKt":13.642848046473516,"av":10.652911541068885,"mda":15.589235247733116,"sda":10.2132828609615,"beauty":1.7294,"accHome":7.483021691842823,"ser":2.9820414875950134}},{"tabNo":"37874","name":"Пушкаревський Іван Анатолійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":7,"traineePeriod":"-","hireDate":"25.05.2026","hoursWorked":436.75,"revenueTTL":11278729,"kopTotal":28.27,"kopRetail":23.3584148794645,"pickupSum":1762009,"pickupPct":15.622407453889531,"pickupPcs":260,"rank":10,"norms":{"ttl":{"norm1":37374,"norm2":27508,"fact":25824,"dev1":-5044462.5,"dev2":-735487},"acc":{"norm1":2806,"norm2":2030,"fact":1523,"dev1":-560350.25,"dev2":-221432.25},"ser":{"norm1":990,"norm2":636,"fact":483,"dev1":-221432.25,"dev2":-66822.75},"feed":{"norm1":90,"norm2":85,"fact":83,"dev1":0,"dev2":0},"krash":{"norm1":11161,"norm2":8171,"fact":9698,"dev1":-638965.25,"dev2":666917.25},"dpt":{"norm1":5318,"norm2":3882,"fact":3197,"dev1":-926346.75,"dev2":-299173.75}},"struct":{"telInn":19.85124387685882,"ref":1.43,"apple":18.012900000000002,"entKt":9.887044896636846,"av":15.12572914909118,"mda":14.98464055657335,"sda":10.329763220660768,"beauty":2.049,"accHome":5.897455289510015,"ser":1.8702461952938139}},{"tabNo":"31797","name":"Смолякова Альона Євгеніївна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":34,"traineePeriod":"-","hireDate":"13.02.2024","hoursWorked":503,"revenueTTL":12495460,"kopTotal":40.38,"kopRetail":27.601657926755003,"pickupSum":3265127,"pickupPct":26.130506599997116,"pickupPcs":702,"rank":11,"norms":{"ttl":{"norm1":36282,"norm2":26703,"fact":24842,"dev1":-5754320,"dev2":-936083},"acc":{"norm1":2714,"norm2":1963,"fact":1594,"dev1":-563360,"dev2":-185607},"ser":{"norm1":962,"norm2":617,"fact":401,"dev1":-282183,"dev2":-108648},"feed":{"norm1":90,"norm2":85,"fact":93,"dev1":0,"dev2":0},"krash":{"norm1":10819,"norm2":7907,"fact":7712,"dev1":-1562821,"dev2":-98085},"dpt":{"norm1":5194,"norm2":3780,"fact":5426,"dev1":116696,"dev2":827938}},"struct":{"telInn":7.549053816346096,"ref":0.3921,"apple":8.7658,"entKt":8.05461343559981,"av":13.516565216486628,"mda":27.44754494832523,"sda":17.300563564686694,"beauty":4.5399,"accHome":6.41811505938957,"ser":1.6133939846952414}},{"tabNo":"39712","name":"Леонова Валерія Олегівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":1,"traineePeriod":"18.11 - 16.01","hireDate":"18.11.2026","hoursWorked":209,"revenueTTL":3776110,"kopTotal":30.98,"kopRetail":28.3068960059418,"pickupSum":196571,"pickupPct":5.205648140546753,"pickupPcs":47,"rank":12,"norms":{"ttl":{"norm1":42512,"norm2":31292,"fact":18068,"dev1":-5108796,"dev2":-2763816},"acc":{"norm1":3323,"norm2":2412,"fact":1274,"dev1":-428241,"dev2":-237842},"ser":{"norm1":1115,"norm2":718,"fact":278,"dev1":-174933,"dev2":-91960},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":12762,"norm2":9400,"fact":7421,"dev1":-1116269,"dev2":-413611},"dpt":{"norm1":6048,"norm2":4465,"fact":5498,"dev1":-114950,"dev2":215897}},"struct":{"telInn":7.589847753375828,"ref":0,"apple":12.970400000000001,"entKt":1.6647025642791125,"av":21.807044815961397,"mda":14.283773512953807,"sda":25.795461466959384,"beauty":4.6342,"accHome":7.04934443117388,"ser":1.540315298018331}},{"tabNo":"39627","name":"Чередниченко Євгеній Олександрович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":1,"traineePeriod":"11.11 - 09.01","hireDate":"11.11.2026","hoursWorked":287.25,"revenueTTL":5025072,"kopTotal":31.96,"kopRetail":21.658277382119202,"pickupSum":1524844,"pickupPct":30.344719438845853,"pickupPcs":310,"rank":14,"norms":{"ttl":{"norm1":42307,"norm2":31143,"fact":17494,"dev1":-7127534.25,"dev2":-3920675.25},"acc":{"norm1":3280,"norm2":2379,"fact":1337,"dev1":-558126.75,"dev2":-299314.5},"ser":{"norm1":1112,"norm2":716,"fact":141,"dev1":-278919.75,"dev2":-165168.75},"feed":{"norm1":90,"norm2":85,"fact":73,"dev1":0,"dev2":0},"krash":{"norm1":12700,"norm2":9354,"fact":5073,"dev1":-2190855.75,"dev2":-1229717.25},"dpt":{"norm1":5980,"norm2":4416,"fact":3951,"dev1":-582830.25,"dev2":-133571.25}},"struct":{"telInn":22.30648635482238,"ref":0,"apple":24.6418,"entKt":4.695594411383559,"av":7.8262958222290155,"mda":6.24552245221561,"sda":18.32735928957834,"beauty":4.2592,"accHome":7.642159157122524,"ser":0.8033914737938084}},{"tabNo":"39844","name":"Бубенчикова Ганна Володимирівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":0,"traineePeriod":"07.12 - 04.02","hireDate":"05.12.2026","hoursWorked":152.25,"revenueTTL":2657592,"kopTotal":33.6,"kopRetail":29.3372010958661,"pickupSum":247121,"pickupPct":9.298680911140611,"pickupPcs":68,"rank":13,"norms":{"ttl":{"norm1":44300,"norm2":32600,"fact":17455,"dev1":-4087151.25,"dev2":-2305826.25},"acc":{"norm1":3700,"norm2":2700,"fact":1776,"dev1":-292929,"dev2":-140679},"ser":{"norm1":1140,"norm2":735,"fact":192,"dev1":-144333,"dev2":-82671.75},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":13300,"norm2":9800,"fact":6175,"dev1":-1084781.25,"dev2":-551906.25},"dpt":{"norm1":6640,"norm2":4900,"fact":3633,"dev1":-457815.75,"dev2":-192900.75}},"struct":{"telInn":23.05331292387996,"ref":1.7833999999999999,"apple":11.4607,"entKt":6.5649655778614635,"av":12.141555212387756,"mda":8.989528866733494,"sda":15.202333541040158,"beauty":5.6082,"accHome":10.17575308775764,"ser":1.1026899539131665}}]},"quarterHoursByEmp":{"29187":{"m1":167.5,"m2":163,"m3":167.25},"31797":{"m1":161,"m2":183,"m3":167},"32237":{"m1":141,"m2":166,"m3":152.25},"32238":{"m1":56,"m2":172.75,"m3":166.5},"34652":{"m1":182,"m2":141.75,"m3":175},"36950":{"m1":176,"m2":150,"m3":176},"37874":{"m1":112,"m2":172.75,"m3":160},"38397":{"m1":183,"m2":158,"m3":144},"38410":{"m1":121,"m2":174.25,"m3":176},"38985":{"m1":173,"m2":191,"m3":184},"39401":{"m1":32,"m2":168.75,"m3":136},"39627":{"m1":0,"m2":127.25,"m3":168},"39712":{"m1":0,"m2":81,"m3":136},"39844":{"m1":0,"m2":0,"m3":160.25},"39907":{"m1":0,"m2":0,"m3":88}},"targetCatOverrides":{"34652":2,"38410":2}}/*__END_EMBEDDED_STATE__*/;
+      const EMBEDDED_SNAPSHOT = /*__EMBEDDED_STATE__*/{"data":{"meta":{"title":"Рейтинг торгового персоналу на 02.01.2027 09:27","period":"Період продажів: 01.10.2026 - 31.12.2026","storeName":"Магазин","storeCategory":"А"},"store":{"hours":8269.5,"revenueTTL":207049775.61,"kopTotal":47.42,"kopRetail":37.97,"revPerHr":29407,"struct":{"telInn":14.8953,"ref":0.9902,"apple":17.0845,"entKt":13.190199999999999,"av":10.1219,"mda":14.7555,"sda":13.124600000000001,"beauty":3.5197,"accHome":7.4542,"ser":2.3036999999999996}},"employees":[{"tabNo":"32238","name":"Харитонюк Максим Олегович","sex":"Ч","position":"Прод","currentCat":1,"potentialCat":1,"monthsOnPos":78,"traineePeriod":"-","hireDate":"18.06.2020","hoursWorked":395.25,"revenueTTL":19783074,"kopTotal":56.34,"kopRetail":33.8831874112367,"pickupSum":5073612,"pickupPct":25.646226668312515,"pickupPcs":965,"rank":1,"norms":{"ttl":{"norm1":39487,"norm2":29066,"fact":50052,"dev1":4175816.25,"dev2":8294716.5},"acc":{"norm1":2997,"norm2":2170,"fact":3426,"dev1":169562.25,"dev2":496434},"ser":{"norm1":1044,"norm2":671,"fact":1283,"dev1":94464.75,"dev2":241893},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":11821,"norm2":8679,"fact":15639,"dev1":1509064.5,"dev2":2750940},"dpt":{"norm1":5581,"norm2":4097,"fact":7400,"dev1":718959.75,"dev2":1305510.75}},"struct":{"telInn":12.597612484288337,"ref":0.6565,"apple":15.731700000000002,"entKt":12.210812131623225,"av":8.930144021096014,"mda":19.38504096987152,"sda":11.175790981725084,"beauty":3.6098,"accHome":6.84548316404215,"ser":2.563474210327475}},{"tabNo":"29187","name":"Крук Діана Олександрівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":1,"monthsOnPos":43,"traineePeriod":"-","hireDate":"25.05.2023","hoursWorked":497.75,"revenueTTL":22452663.5,"kopTotal":50.03999999999999,"kopRetail":31.1612785879776,"pickupSum":6565705.5,"pickupPct":29.24243486747129,"pickupPcs":1031,"rank":3,"norms":{"ttl":{"norm1":36114,"norm2":26578,"fact":45108,"dev1":4476763.5,"dev2":9223307.5},"acc":{"norm1":2713,"norm2":1964,"fact":2760,"dev1":23394.25,"dev2":396209},"ser":{"norm1":956,"norm2":614,"fact":1067,"dev1":55250.25,"dev2":225480.75},"feed":{"norm1":90,"norm2":85,"fact":91,"dev1":0,"dev2":0},"krash":{"norm1":10765,"norm2":7864,"fact":13994,"dev1":1607234.75,"dev2":3051207.5},"dpt":{"norm1":5198,"norm2":3780,"fact":7339,"dev1":1065682.75,"dev2":1771492.25}},"struct":{"telInn":10.418483312681365,"ref":0.24979999999999997,"apple":19.3101,"entKt":15.806855164421806,"av":10.695457133626931,"mda":15.637512226556105,"sda":13.871441132140069,"beauty":2.3983999999999996,"accHome":6.118118235727356,"ser":2.3644856210489236}},{"tabNo":"32237","name":"Харитонюк Альона Володимирівна","sex":"Ж","position":"Прод","currentCat":2,"potentialCat":1,"monthsOnPos":31,"traineePeriod":"-","hireDate":"01.05.2024","hoursWorked":451,"revenueTTL":19302759.18,"kopTotal":57.230000000000004,"kopRetail":33.11969056239,"pickupSum":7173380,"pickupPct":37.16245917543483,"pickupPcs":1276,"rank":2,"norms":{"ttl":{"norm1":36294,"norm2":26712,"fact":42800,"dev1":2934206,"dev2":7255688},"acc":{"norm1":2714,"norm2":1963,"fact":3779,"dev1":480315,"dev2":819016},"ser":{"norm1":963,"norm2":618,"fact":1307,"dev1":155144,"dev2":310739},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":10823,"norm2":7910,"fact":12365,"dev1":695442,"dev2":2009205},"dpt":{"norm1":5193,"norm2":3780,"fact":7714,"dev1":1136971,"dev2":1774234}},"struct":{"telInn":15.064825566559236,"ref":1.1825999999999999,"apple":18.898400000000002,"entKt":10.560288200207449,"av":9.071195385446444,"mda":12.89560200584754,"sda":13.580571438284919,"beauty":4.4425,"accHome":8.83005462641844,"ser":3.0534546616044973}},{"tabNo":"36950","name":"Крупеня Ростислав Олександрович","sex":"Ч","position":"Прод","currentCat":2,"potentialCat":1,"monthsOnPos":10,"traineePeriod":"-","hireDate":"02.02.2026","hoursWorked":502,"revenueTTL":20040631,"kopTotal":51.190000000000005,"kopRetail":31.437853405654497,"pickupSum":6187174,"pickupPct":30.873149652822807,"pickupPcs":1235,"rank":5,"norms":{"ttl":{"norm1":35945,"norm2":26454,"fact":39922,"dev1":1996454,"dev2":6760936},"acc":{"norm1":2713,"norm2":1964,"fact":2835,"dev1":61244,"dev2":437242},"ser":{"norm1":951,"norm2":610,"fact":969,"dev1":9036,"dev2":180218},"feed":{"norm1":90,"norm2":85,"fact":97,"dev1":0,"dev2":0},"krash":{"norm1":10711,"norm2":7821,"fact":11136,"dev1":213350,"dev2":1664130},"dpt":{"norm1":5203,"norm2":3781,"fact":5869,"dev1":334332,"dev2":1048176}},"struct":{"telInn":12.577887392867021,"ref":1.0443,"apple":22.7852,"entKt":13.352538650105378,"av":9.130695535484886,"mda":14.216104273363447,"sda":12.555986884844096,"beauty":2.1448,"accHome":7.101083793219884,"ser":2.426695047675894}},{"tabNo":"38985","name":"Ващенко Максим Геннадійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":1,"monthsOnPos":3,"traineePeriod":"24.09 - 22.11","hireDate":"24.09.2026","hoursWorked":548,"revenueTTL":21222409,"kopTotal":54.010000000000005,"kopRetail":36.937986784967904,"pickupSum":5651911,"pickupPct":26.631806973468468,"pickupPcs":1060,"rank":4,"norms":{"ttl":{"norm1":36341,"norm2":26746,"fact":38727,"dev1":1307528,"dev2":6565588},"acc":{"norm1":2728,"norm2":1974,"fact":3012,"dev1":155632,"dev2":568824},"ser":{"norm1":963,"norm2":618,"fact":1183,"dev1":120560,"dev2":309620},"feed":{"norm1":90,"norm2":85,"fact":96,"dev1":0,"dev2":0},"krash":{"norm1":10837,"norm2":7920,"fact":13572,"dev1":1498780,"dev2":3097296},"dpt":{"norm1":5216,"norm2":3796,"fact":6217,"dev1":548548,"dev2":1326708}},"struct":{"telInn":15.833522952083337,"ref":1.1514,"apple":15.7403,"entKt":17.207895672918188,"av":9.637501567329137,"mda":11.878981316400038,"sda":12.501116155098133,"beauty":3.5521,"accHome":7.7763132356934594,"ser":3.0540547965124976}},{"tabNo":"34652","name":"Іванова Яна Володимирівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":2,"monthsOnPos":20,"traineePeriod":"-","hireDate":"17.04.2025","hoursWorked":498.75,"revenueTTL":15997001.93,"kopTotal":49.25,"kopRetail":32.573865870568405,"pickupSum":4954803,"pickupPct":30.97332251181394,"pickupPcs":909,"rank":6,"norms":{"ttl":{"norm1":35702,"norm2":26274,"fact":32074,"dev1":-1809465,"dev2":2892750},"acc":{"norm1":2697,"norm2":1953,"fact":2389,"dev1":-153615,"dev2":217455},"ser":{"norm1":944,"norm2":606,"fact":636,"dev1":-153615,"dev2":14962.5},"feed":{"norm1":90,"norm2":85,"fact":95,"dev1":0,"dev2":0},"krash":{"norm1":10635,"norm2":7762,"fact":10309,"dev1":-162592.5,"dev2":1270316.25},"dpt":{"norm1":5183,"norm2":3763,"fact":7320,"dev1":1065828.75,"dev2":1774053.75}},"struct":{"telInn":17.35690857668103,"ref":0.7688,"apple":10.6482,"entKt":11.101311406793085,"av":11.087433806417,"mda":14.801122987674727,"sda":17.47290531207681,"beauty":5.3479,"accHome":7.44710168325897,"ser":1.983246619512035}},{"tabNo":"38397","name":"Кухарський Сергій Сергійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":2,"monthsOnPos":5,"traineePeriod":"-","hireDate":"13.07.2026","hoursWorked":485,"revenueTTL":15050884,"kopTotal":45.16,"kopRetail":29.6290081408214,"pickupSum":5161784,"pickupPct":34.29555366980438,"pickupPcs":854,"rank":8,"norms":{"ttl":{"norm1":35261,"norm2":25950,"fact":31033,"dev1":-2050580,"dev2":2465255},"acc":{"norm1":2631,"norm2":1903,"fact":2639,"dev1":3880,"dev2":356960},"ser":{"norm1":935,"norm2":600,"fact":705,"dev1":-111550,"dev2":50925},"feed":{"norm1":90,"norm2":85,"fact":92,"dev1":0,"dev2":0},"krash":{"norm1":10499,"norm2":7659,"fact":9389,"dev1":-538350,"dev2":839050},"dpt":{"norm1":5083,"norm2":3687,"fact":4811,"dev1":-131920,"dev2":545140}},"struct":{"telInn":14.8878165561571,"ref":1.2729000000000001,"apple":19.3523,"entKt":18.694184341597477,"av":7.006246277627282,"mda":10.296079618977862,"sda":11.082923767135538,"beauty":4.4196,"accHome":8.50401876726975,"ser":2.2714014671829243}},{"tabNo":"39907","name":"Макаров Нікіта Олексійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":0,"traineePeriod":"-","hireDate":"18.12.2026","hoursWorked":88,"revenueTTL":2507310,"kopTotal":42.71,"kopRetail":25.2487842978509,"pickupSum":776365,"pickupPct":30.96406108538633,"pickupPcs":160,"rank":7,"norms":{"ttl":{"norm1":44300,"norm2":32600,"fact":28492,"dev1":-1391104,"dev2":-361504},"acc":{"norm1":3700,"norm2":2700,"fact":4190,"dev1":43120,"dev2":131120},"ser":{"norm1":1140,"norm2":735,"fact":367,"dev1":-68024,"dev2":-32384},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":13300,"norm2":9800,"fact":7521,"dev1":-508552,"dev2":-200552},"dpt":{"norm1":6640,"norm2":4900,"fact":5168,"dev1":-129536,"dev2":23584}},"struct":{"telInn":13.618978108012172,"ref":0,"apple":13.2356,"entKt":15.548017596547695,"av":6.526396815710861,"mda":11.059422249342921,"sda":10.070114983787406,"beauty":8.069600000000001,"accHome":14.70707650828976,"ser":1.2887915734392636}},{"tabNo":"38410","name":"Карук Кірілл Сергійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":5,"traineePeriod":"-","hireDate":"15.07.2026","hoursWorked":471.25,"revenueTTL":12987798,"kopTotal":36.77,"kopRetail":25.9380797185154,"pickupSum":3064098,"pickupPct":23.592128550197657,"pickupPcs":562,"rank":9,"norms":{"ttl":{"norm1":37511,"norm2":27609,"fact":27560,"dev1":-4689408.75,"dev2":-23091.25},"acc":{"norm1":2833,"norm2":2051,"fact":2030,"dev1":-378413.75,"dev2":-9896.25},"ser":{"norm1":992,"norm2":637,"fact":814,"dev1":-83882.5,"dev2":83411.25},"feed":{"norm1":90,"norm2":85,"fact":93,"dev1":0,"dev2":0},"krash":{"norm1":11203,"norm2":8201,"fact":9512,"dev1":-796883.75,"dev2":617808.75},"dpt":{"norm1":5361,"norm2":3914,"fact":3246,"dev1":-996693.75,"dev2":-314795}},"struct":{"telInn":18.962190511432343,"ref":1.0434999999999999,"apple":17.766000000000002,"entKt":13.74078192469578,"av":10.705856373805629,"mda":14.929582366464277,"sda":10.092673138279483,"beauty":1.6837000000000002,"accHome":7.365952257649834,"ser":2.9521863521437584}},{"tabNo":"37874","name":"Пушкаревський Іван Анатолійович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":7,"traineePeriod":"-","hireDate":"25.05.2026","hoursWorked":444.75,"revenueTTL":11626927,"kopTotal":28.24,"kopRetail":23.4505609133464,"pickupSum":1762009,"pickupPct":15.154554595552202,"pickupPcs":260,"rank":10,"norms":{"ttl":{"norm1":37500,"norm2":27601,"fact":26143,"dev1":-5051025.75,"dev2":-648445.5},"acc":{"norm1":2822,"norm2":2042,"fact":1548,"dev1":-566611.5,"dev2":-219706.5},"ser":{"norm1":993,"norm2":638,"fact":490,"dev1":-223709.25,"dev2":-65823},"feed":{"norm1":90,"norm2":85,"fact":83,"dev1":0,"dev2":0},"krash":{"norm1":11200,"norm2":8200,"fact":9705,"dev1":-664901.25,"dev2":669348.75},"dpt":{"norm1":5342,"norm2":3901,"fact":3195,"dev1":-954878.25,"dev2":-313993.5}},"struct":{"telInn":19.657102861314947,"ref":1.7638999999999998,"apple":18.2905,"entKt":10.1650160872258,"av":15.025999561191018,"mda":14.535887255506118,"sda":10.113901979431022,"beauty":2.1067,"accHome":5.9202487467238765,"ser":1.875568669176301}},{"tabNo":"31797","name":"Смолякова Альона Євгеніївна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":34,"traineePeriod":"-","hireDate":"13.02.2024","hoursWorked":511,"revenueTTL":12670936,"kopTotal":40.17,"kopRetail":27.6443933720801,"pickupSum":3273126,"pickupPct":25.83176175777385,"pickupPcs":703,"rank":11,"norms":{"ttl":{"norm1":36410,"norm2":26797,"fact":24796,"dev1":-5934754,"dev2":-1022511},"acc":{"norm1":2729,"norm2":1975,"fact":1609,"dev1":-572320,"dev2":-187026},"ser":{"norm1":965,"norm2":619,"fact":399,"dev1":-289226,"dev2":-112420},"feed":{"norm1":90,"norm2":85,"fact":93,"dev1":0,"dev2":0},"krash":{"norm1":10859,"norm2":7937,"fact":7738,"dev1":-1594831,"dev2":-101689},"dpt":{"norm1":5217,"norm2":3797,"fact":5489,"dev1":138992,"dev2":864612}},"struct":{"telInn":7.444509229625973,"ref":0.3866,"apple":8.6444,"entKt":7.943067505036723,"av":13.692982112765781,"mda":27.313317658616537,"sda":17.619132477663843,"beauty":4.5168,"accHome":6.4878869248491196,"ser":1.609896853713096}},{"tabNo":"39712","name":"Леонова Валерія Олегівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":1,"traineePeriod":"18.11 - 16.01","hireDate":"18.11.2026","hoursWorked":217,"revenueTTL":3991732,"kopTotal":31.53,"kopRetail":28.968446121617404,"pickupSum":196571,"pickupPct":4.924453846099889,"pickupPcs":47,"rank":12,"norms":{"ttl":{"norm1":42578,"norm2":31341,"fact":18395,"dev1":-5247711,"dev2":-2809282},"acc":{"norm1":3337,"norm2":2422,"fact":1277,"dev1":-447020,"dev2":-248465},"ser":{"norm1":1116,"norm2":718,"fact":284,"dev1":-180544,"dev2":-94178},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":12781,"norm2":9415,"fact":7642,"dev1":-1115163,"dev2":-384741},"dpt":{"norm1":6070,"norm2":4481,"fact":5802,"dev1":-58156,"dev2":286657}},"struct":{"telInn":7.392780878074981,"ref":0,"apple":12.2698,"entKt":1.5747800704055281,"av":22.699544959431144,"mda":13.512204727171062,"sda":26.087773427675003,"beauty":5.4513,"accHome":6.944479238586157,"ser":1.5463964013616145}},{"tabNo":"39627","name":"Чередниченко Євгеній Олександрович","sex":"Ч","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":1,"traineePeriod":"11.11 - 09.01","hireDate":"11.11.2026","hoursWorked":295.25,"revenueTTL":5317470,"kopTotal":32.45,"kopRetail":22.4945821893553,"pickupSum":1524844,"pickupPct":28.676118530052825,"pickupPcs":310,"rank":14,"norms":{"ttl":{"norm1":42363,"norm2":31183,"fact":18010,"dev1":-7190223.25,"dev2":-3889328.25},"acc":{"norm1":3292,"norm2":2388,"fact":1352,"dev1":-572785,"dev2":-305879},"ser":{"norm1":1113,"norm2":716,"fact":143,"dev1":-286392.5,"dev2":-169178.25},"feed":{"norm1":90,"norm2":85,"fact":73,"dev1":0,"dev2":0},"krash":{"norm1":12717,"norm2":9367,"fact":5151,"dev1":-2233861.5,"dev2":-1244774},"dpt":{"norm1":5998,"norm2":4429,"fact":4102,"dev1":-559794,"dev2":-96546.75}},"struct":{"telInn":21.36192587828422,"ref":0,"apple":25.599899999999998,"entKt":4.642339307979171,"av":7.395942055150289,"mda":6.8517358819137675,"sda":18.553785916986836,"beauty":4.2227,"accHome":7.5052797665055,"ser":0.7930651230754475}},{"tabNo":"39844","name":"Бубенчикова Ганна Володимирівна","sex":"Ж","position":"Прод","currentCat":3,"potentialCat":3,"monthsOnPos":0,"traineePeriod":"07.12 - 04.02","hireDate":"05.12.2026","hoursWorked":160,"revenueTTL":2866029,"kopTotal":34.56,"kopRetail":30.5263286045495,"pickupSum":247121,"pickupPct":8.622417986698668,"pickupPcs":68,"rank":13,"norms":{"ttl":{"norm1":44300,"norm2":32600,"fact":17913,"dev1":-4221920,"dev2":-2349920},"acc":{"norm1":3700,"norm2":2700,"fact":1894,"dev1":-288960,"dev2":-128960},"ser":{"norm1":1140,"norm2":735,"fact":191,"dev1":-151840,"dev2":-87040},"feed":{"norm1":90,"norm2":85,"fact":100,"dev1":0,"dev2":0},"krash":{"norm1":13300,"norm2":9800,"fact":6444,"dev1":-1096960,"dev2":-536960},"dpt":{"norm1":6640,"norm2":4900,"fact":4269,"dev1":-379360,"dev2":-100960}},"struct":{"telInn":22.485257476459587,"ref":1.6537,"apple":10.6272,"entKt":6.460681312017429,"av":11.324798178943759,"mda":8.335749568479594,"sda":18.061366441163017,"beauty":5.7725,"accHome":10.571909774813863,"ser":1.0636319451059286}}]},"quarterHoursByEmp":{"29187":{"m1":167.5,"m2":163,"m3":167.25},"31797":{"m1":161,"m2":183,"m3":167},"32237":{"m1":141,"m2":166,"m3":152.25},"32238":{"m1":56,"m2":172.75,"m3":166.5},"34652":{"m1":182,"m2":141.75,"m3":175},"36950":{"m1":176,"m2":150,"m3":176},"37874":{"m1":112,"m2":172.75,"m3":160},"38397":{"m1":183,"m2":158,"m3":144},"38410":{"m1":121,"m2":174.25,"m3":176},"38985":{"m1":173,"m2":191,"m3":184},"39401":{"m1":32,"m2":168.75,"m3":136},"39627":{"m1":0,"m2":127.25,"m3":168},"39712":{"m1":0,"m2":81,"m3":136},"39844":{"m1":0,"m2":0,"m3":160.25},"39907":{"m1":0,"m2":0,"m3":88}},"targetCatOverrides":{"34652":2,"38410":2}}/*__END_EMBEDDED_STATE__*/;
 
       const NORM_META = [
         { key: 'ttl', name: 'Виторг TTL', unit: 'грн/год', isMoney: true },
